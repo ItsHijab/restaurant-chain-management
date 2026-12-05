@@ -14,7 +14,9 @@ const userSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Branch',
         required: function () { return this.role !== 'super_admin'; }
-    }
+    },
+    loginAttempts: { type: Number, default: 0 },
+    lockUntil: { type: Date }
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);

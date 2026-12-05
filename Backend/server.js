@@ -3,7 +3,6 @@ require('dotenv').config();
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const cors = require('cors');
 const path = require('path');
 
 const connectDB = require('./config/db');
@@ -16,13 +15,25 @@ const branchRoutes = require('./routes/branch');
 const userRoutes = require('./routes/user');
 const { protect, checkRole } = require('./middleware/auth');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
+const { applySecurity, loginLimiter } = require('./middleware/security');
+const {
+    validate, loginRules, signupRules, userRules, branchRules, orderRules
+} = require('./middleware/validators');
+
+if (!process.env.JWT_SECRET) {
+    console.error(' JWT_SECRET is missing in .env');
+    process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCK_TIME = 15 * 60 * 1000; // 15 minutes
+
 //  MIDDLEWARES
-app.use(express.json());
-app.use(cors());
+app.use(express.json({ limit: '10kb' }));
+applySecurity(app);
 
 //  SEED DATA (main branch, old records, super admin, menu)
 async function seedData() {
@@ -46,29 +57,32 @@ async function seedData() {
     await Menu.updateMany({ branch_id: { $exists: false } }, { branch_id: mainBranch._id });
     await Order.updateMany({ branch_id: { $exists: false } }, { branch_id: mainBranch._id });
 
-        // Super admin from .env (promotes the account if the email already exists)
-    const adminExists = await User.findOne({ role: 'super_admin' });
-    if (!adminExists && process.env.SUPERADMIN_EMAIL && process.env.SUPERADMIN_PASSWORD) {
-        const hashed = await bcrypt.hash(process.env.SUPERADMIN_PASSWORD, 10);
-        const existing = await User.findOne({ email: process.env.SUPERADMIN_EMAIL });
-
-        if (existing) {
-            existing.role = 'super_admin';
-            existing.branch_id = undefined;
-            existing.password = hashed;
-            await existing.save();
-            console.log(' Existing user promoted to Super Admin');
-        } else {
+    // Super admin from .env (create, or promote the existing user with that email)
+    const adminEmail = process.env.SUPERADMIN_EMAIL;
+    const adminPassword = process.env.SUPERADMIN_PASSWORD;
+    if (adminEmail && adminPassword) {
+        const existing = await User.findOne({ email: adminEmail });
+        if (!existing) {
             await User.create({
                 fullname: 'Super Admin',
-                email: process.env.SUPERADMIN_EMAIL,
+                email: adminEmail,
                 phone: '0000000000',
-                password: hashed,
+                password: await bcrypt.hash(adminPassword, 10),
                 role: 'super_admin'
             });
             console.log(' Super Admin created');
+        } else if (existing.role !== 'super_admin') {
+            await User.updateOne(
+                { _id: existing._id },
+                {
+                    $set: { role: 'super_admin', password: await bcrypt.hash(adminPassword, 10) },
+                    $unset: { branch_id: '' }
+                }
+            );
+            console.log(' Existing user promoted to Super Admin');
         }
     }
+
     // Default menu for Main Branch
     const count = await Menu.countDocuments();
     if (count === 0) {
@@ -93,19 +107,43 @@ app.get("/", (req, res) => {
     res.send(" Server is Running");
 });
 
-//  LOGIN API
-app.post('/api/auth/login', async (req, res) => {
+//  LOGIN API (rate limited + validated + account lock after 5 wrong tries)
+app.post('/api/auth/login', loginLimiter, loginRules, validate, async (req, res) => {
     try {
         const { email, password } = req.body;
 
         const user = await User.findOne({ email });
         if (!user) {
-            return res.status(400).json({ message: "Email not found" });
+            return res.status(400).json({ message: "Invalid email or password" });
+        }
+
+        // Account locked?
+        if (user.lockUntil && user.lockUntil > Date.now()) {
+            const mins = Math.ceil((user.lockUntil - Date.now()) / 60000);
+            return res.status(423).json({ message: `Account locked. Try again in ${mins} minute(s)` });
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
-            return res.status(400).json({ message: "Wrong Password" });
+            const attempts = (user.loginAttempts || 0) + 1;
+
+            if (attempts >= MAX_LOGIN_ATTEMPTS) {
+                await User.updateOne(
+                    { _id: user._id },
+                    { $set: { loginAttempts: 0, lockUntil: new Date(Date.now() + LOCK_TIME) } }
+                );
+                return res.status(423).json({ message: "Too many failed attempts. Account locked for 15 minutes" });
+            }
+
+            await User.updateOne({ _id: user._id }, { $set: { loginAttempts: attempts } });
+            return res.status(400).json({
+                message: `Invalid email or password (${MAX_LOGIN_ATTEMPTS - attempts} attempt(s) left)`
+            });
+        }
+
+        // Correct password: reset counter
+        if (user.loginAttempts > 0 || user.lockUntil) {
+            await User.updateOne({ _id: user._id }, { $set: { loginAttempts: 0 }, $unset: { lockUntil: '' } });
         }
 
         const token = jwt.sign(
@@ -131,8 +169,8 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
-// SIGNUP API (always creates a customer)
-app.post("/signup", async (req, res) => {
+// SIGNUP API (always creates a customer, validated)
+app.post("/signup", signupRules, validate, async (req, res) => {
     try {
         const { fullname, email, phone, password, branch_id } = req.body;
 
@@ -197,6 +235,11 @@ app.get("/menu", async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 });
+
+//  INPUT VALIDATION (runs before the routers)
+app.post('/api/branches', branchRules, validate);
+app.post('/api/users', userRules, validate);
+app.post('/api/orders', orderRules, validate);
 
 //  API ROUTES
 app.use('/api/orders', orderRoutes);
