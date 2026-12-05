@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup - Delicious Bites Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- Visual Brand Palette System --- */
+      :root {
+        --bg-main: #fbf9f6; /* Creamy luxury tint from cafe aesthetic */
+        --text-dark: #2c2523; /* Soft charcoal espresso tint */
+        --text-muted: #8c827e; /* Earthy gray */
+        --accent-color: #bc7c64; /* Terracotta brown feature color */
+        --accent-dark: #a3654f;
+        --card-bg: #ffffff;
+        --border-subtle: #f2ece8; /* Ultra-light cream line divider */
+      }
+
+      /* --- Global Structural Rules --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-dark);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Serif Typography for Artistic Headers */
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 500;
+      }
+
+      /* --- Navigation System Layout (Reference Matching) --- */
+      .navbar {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px; /* Reference matched layout cushion */
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(44, 37, 35, 0.02);
+      }
+
+      .site-logo {
+        width: 60px; /* Uniform width setup matching visual reference */
+        height: 60px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 25px; /* Spacing gap between text links */
+      }
+
+      .nav-link-item {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link-item:hover,
+      .nav-link-item.active {
+        color: var(--accent-color);
+      }
+
+      /* --- Welcome Hero Section --- */
+      .hero-cover {
+        background:
+          linear-gradient(rgba(44, 37, 35, 0.55), rgba(44, 37, 35, 0.55)),
+          url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2070&auto=format&fit=crop")
+            center/cover no-repeat;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-filter-overlay {
+        text-align: center;
+        color: #ffffff;
+        padding: 0 20px;
+      }
+
+      .hero-filter-overlay h1 {
+        font-size: 52px;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      .hero-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-style: italic;
+        color: #eedcd3;
+        letter-spacing: 0.5px;
+      }
+
+      /* --- Premium Signup Section --- */
+      .signup-section {
+        padding: 80px 20px;
+        background-color: #fcfbf9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .signup-title-row {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .signup-title-row h2 {
+        font-size: 42px;
+        color: var(--text-dark);
+      }
+
+      .decorative-accent-line {
+        width: 40px;
+        height: 1px;
+        background-color: var(--accent-color);
+        margin: 12px auto 0;
+      }
+
+      .signup-card {
+        background-color: var(--card-bg);
+        width: 100%;
+        max-width: 420px;
+        padding: 45px 40px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 10px 30px rgba(44, 37, 35, 0.03);
+        border-radius: 0px; /* Minimalist sharp signature edges */
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 22px;
+      }
+
+      .input-group label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      .input-group input {
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        padding: 12px 14px;
+        border: 1px solid #dedede;
+        background-color: #faf9f7;
+        color: var(--text-dark);
+        outline: none;
+        transition: all 0.2s ease;
+      }
+
+      .input-group input:focus {
+        border-color: var(--accent-color);
+        background-color: #ffffff;
+      }
+
+      .btn-submit-signup {
+        background-color: var(--text-dark);
+        color: #ffffff;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-top: 10px;
+      }
+
+      .btn-submit-signup:hover {
+        background-color: var(--accent-color);
+      }
+
+      /* --- Brand Footer Area --- */
+      .site-footer {
+        background-color: var(--text-dark);
+        color: #ffffff;
+        text-align: center;
+        padding: 50px 20px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .footer-title {
+        font-size: 28px;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+      }
+
+      .footer-metadata {
+        font-size: 13px;
+        font-weight: 300;
+        letter-spacing: 0.5px;
+        opacity: 0.75;
+      }
+
+      /* --- Responsive Layout Breakpoints --- */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+          padding: 15px 20px;
+        }
+        .hero-filter-overlay h1 {
+          font-size: 38px;
+        }
+        .signup-card {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo-zone">
+        <img src="food.png" alt="Logo" class="site-logo" />
+      </div>
+      <div class="nav-links">
+        <a href="home.html" class="nav-link-item">Home</a>
+        <a href="home.html#login" class="nav-link-item">Login</a>
+        <a href="menu.html" class="nav-link-item">Menu</a>
+        <a href="cart.html" class="nav-link-item">Cart</a>
+        <a href="signup.html" class="nav-link-item active">Signup</a>
+        <a href="dashboard.html" class="nav-link-item">Dashboard</a>
+      </div>
+    </nav>
+
+    <section class="hero-cover">
+      <div class="hero-filter-overlay">
+        <h1>Create Your Account</h1>
+        <p class="hero-quote">Join us and enjoy delicious meals</p>
+      </div>
+    </section>
+
+    <section class="signup-section">
+      <div class="signup-title-row">
+        <h2>Signup</h2>
+        <div class="decorative-accent-line"></div>
+      </div>
+
+      <div class="signup-card">
+        <form id="cafe-signup-form">
+          <div class="input-group">
+            <label for="reg-fullname">Full Name</label>
+            <input
+              type="text"
+              id="reg-fullname"
+              name="fullname"
+              placeholder="Enter Full Name"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="reg-email">Email</label>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              placeholder="Enter Email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="reg-phone">Phone Number</label>
+            <input
+              type="text"
+              id="reg-phone"
+              name="phone"
+              placeholder="Enter Phone Number"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="reg-password">Password</label>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              placeholder="Enter Password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-submit-signup">
+            Register Account
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <h2 class="footer-title">Delicious Bites</h2>
+      <div class="footer-metadata">
+        IIUI Girls Campus H-10 | +92 3044567765 | info@gmail.com
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const signupForm = document.getElementById("cafe-signup-form");
+
+        signupForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const fullName = document.getElementById("reg-fullname").value;
+          const email = document.getElementById("reg-email").value;
+          const phone = document.getElementById("reg-phone").value;
+          const password = document.getElementById("reg-password").value;
+
+          try {
+            const response = await fetch(
+              "http://localhost:5000/api/auth/signup",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  name: fullName,
+                  email: email,
+                  phone: phone,
+                  password: password,
+                }),
+              },
+            );
+
+            const data = await response.json();
+            alert(data.message);
+          } catch (error) {
+            console.log(error);
+            alert("Server error!");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

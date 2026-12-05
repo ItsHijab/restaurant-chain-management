@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafeteria Admin Dashboard</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+     
+  /* --- Visual Brand Palette System --- */
+:root {
+    --bg-main: #fbf9f6;          /* Creamy luxury tint from cafe */
+    --text-dark: #2c2523;        /* Soft charcoal espresso tint */
+    --text-muted: #8c827e;       /* Earthy gray */
+    --accent-color: #bc7c64;     /* Terracotta brown feature color */
+    --accent-dark: #a3654f;
+    --card-bg: #ffffff;
+    --border-subtle: #f2ece8;    /* Ultra-light cream line divider */
+}
+
+/* --- Global Base Stylings --- */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Serif Typography for Artistic Headers */
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* --- Navigation System Layout (Reference Matching) --- */
+.navbar {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(44, 37, 35, 0.02);
+}
+
+.site-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px; /* Links ko adjust karne ke liye space perfect ki */
+}
+
+.nav-link-item {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.nav-link-item:hover, .nav-link-item.active {
+    color: var(--accent-color);
+}
+
+/* --- Content Layout Container Framework --- */
+.dashboard-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* --- Dashboard Banner Block --- */
+.dashboard-header {
+    background: linear-gradient(rgba(44, 37, 35, 0.75), rgba(44, 37, 35, 0.75)), 
+                url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600') center/cover no-repeat;
+    padding: 45px 30px;
+    border-radius: 0px; 
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(44, 37, 35, 0.05);
+}
+
+.dashboard-header h1 {
+    font-size: 38px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #eedcd3;
+    letter-spacing: 1.5px;
+    margin: 10px 0 0 0;
+}
+
+/* --- Interactive Metrics Grid System --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-box {
+    background: var(--card-bg);
+    padding: 30px 20px;
+    border-radius: 0px; 
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 15px rgba(44, 37, 35, 0.02);
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-3px);
+}
+
+.stat-box h2 {
+    font-size: 46px;
+    color: var(--text-dark);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.stat-box p {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin: 10px 0 0 0;
+    font-weight: 500;
+}
+
+.stat-box.accent-stat h2 { color: var(--accent-color); }
+.stat-box.muted-stat h2 { color: #6b8e23; }
+
+/* --- Live Management Order Streams --- */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.order-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0px;
+    box-shadow: 0 4px 15px rgba(44, 37, 35, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 37, 35, 0.05);
+}
+
+.order-card-header {
+    background-color: #fcfbf9;
+    padding: 18px 25px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-card-header h2 {
+    font-size: 22px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+.status-badge.status-pending { background-color: #fdf2e9; color: var(--accent-color); }
+.status-badge.status-preparing { background-color: #f0f4f8; color: #4a7bb0; }
+.status-badge.status-delivered { background-color: #f1f7ed; color: #6b8e23; }
+
+.order-card-content {
+    padding: 25px;
+}
+
+.customer-info {
+    font-size: 15px;
+    margin: 0 0 12px 0;
+}
+
+.items-heading {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.items-list {
+    margin: 0 0 20px 0;
+    padding-left: 20px;
+}
+
+.items-list li {
+    font-size: 15px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.item-multiplier {
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-left: 4px;
+}
+
+.order-total {
+    font-size: 20px;
+    color: var(--text-dark);
+    font-weight: 600;
+    border-top: 1px dashed var(--border-subtle);
+    padding-top: 15px;
+    margin: 0;
+}
+
+.order-actions {
+    padding: 15px 25px;
+    background-color: #faf8f5;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    gap: 12px;
+}
+
+.btn-action {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--text-dark);
+    padding: 8px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    max-width: 140px;
+    text-align: center;
+}
+
+.btn-action:hover {
+    background-color: var(--text-dark);
+    color: #ffffff;
+}
+
+.btn-action.state-pending.active { background-color: var(--accent-color); color: #ffffff; border-color: var(--accent-color); }
+.btn-action.state-preparing.active { background-color: #4a7bb0; color: #ffffff; border-color: #4a7bb0; }
+.btn-action.state-delivered.active { background-color: #6b8e23; color: #ffffff; border-color: #6b8e23; }
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    .order-actions {
+        flex-direction: column;
+    }
+    .btn-action {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo-zone">
+      <img src="food.png" alt="Logo" class="site-logo">
+    </div>
+    <div class="nav-links">
+      <a href="home.html" class="nav-link-item">Home</a>
+      <a href="home.html#login" class="nav-link-item">Login</a>
+      <a href="menu.html" class="nav-link-item">Menu</a>
+      <a href="cart.html" class="nav-link-item">Cart</a>
+      <a href="signup.html" class="nav-link-item">Signup</a>
+      <a href="dashboard.html" class="nav-link-item active">Dashboard</a> </div>
+  </nav>
+
+  <div class="dashboard-container">
+
+    <header class="dashboard-header">
+      <div class="header-overlay">
+        <h1>Cafeteria Admin Dashboard</h1>
+        <p class="section-subtitle">Manage daily guest experiences & orders</p>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-box">
+        <h2 id="total-orders-count">12</h2>
+        <p>Total Orders</p>
+      </div>
+
+      <div class="stat-box accent-stat">
+        <h2 id="pending-orders-count">5</h2>
+        <p>Pending</p>
+      </div>
+
+      <div class="stat-box muted-stat">
+        <h2 id="delivered-orders-count">7</h2>
+        <p>Delivered</p>
+      </div>
+    </section>
+
+    <section class="orders-list">
+
+      <div class="order-card" data-order-id="101" data-status="pending">
+        <div class="order-card-header">
+          <h2>Order #101</h2>
+          <span class="status-badge status-pending">Pending</span>
+        </div>
+
+        <div class="order-card-content">
+          <p class="customer-info"><strong>Customer:</strong> Ali</p>
+          <p class="items-heading"><strong>Items:</strong></p>
+          <ul class="items-list">
+            <li>Zinger Burger <span class="item-multiplier">x2</span></li>
+            <li>Coca Cola <span class="item-multiplier">x1</span></li>
+          </ul>
+          <h3 class="order-total">Total: Rs 820</h3>
+        </div>
+
+        <div class="order-actions">
+          <button class="btn-action state-pending active" data-target="pending">Pending</button>
+          <button class="btn-action state-preparing" data-target="preparing">Preparing</button>
+          <button class="btn-action state-delivered" data-target="delivered">Delivered</button>
+        </div>
+      </div>
+
+      <div class="order-card" data-order-id="102" data-status="delivered">
+        <div class="order-card-header">
+          <h2>Order #102</h2>
+          <span class="status-badge status-delivered">Delivered</span>
+        </div>
+
+        <div class="order-card-content">
+          <p class="customer-info"><strong>Customer:</strong> Ahmed</p>
+          <p class="items-heading"><strong>Items:</strong></p>
+          <ul class="items-list">
+            <li>Pizza <span class="item-multiplier">x1</span></li>
+            <li>Mint Margarita <span class="item-multiplier">x2</span></li>
+          </ul>
+          <h3 class="order-total">Total: Rs 1359</h3>
+        </div>
+
+        <div class="order-actions">
+          <button class="btn-action state-pending" data-target="pending">Pending</button>
+          <button class="btn-action state-preparing" data-target="preparing">Preparing</button>
+          <button class="btn-action state-delivered active" data-target="delivered">Delivered</button>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const orderCards = document.querySelectorAll(".order-card");
+
+    function updateMetricsDashboard() {
+        let pending = 0;
+        let delivered = 0;
+        const total = orderCards.length;
+
+        orderCards.forEach(card => {
+            const currentStatus = card.getAttribute("data-status");
+            if (currentStatus === "pending" || currentStatus === "preparing") {
+                pending++;
+            } else if (currentStatus === "delivered") {
+                delivered++;
+            }
+        });
+
+        document.getElementById("total-orders-count").textContent = total;
+        document.getElementById("pending-orders-count").textContent = pending;
+        document.getElementById("delivered-orders-count").textContent = delivered;
+    }
+
+    orderCards.forEach(card => {
+        const badge = card.querySelector(".status-badge");
+        const actionButtons = card.querySelectorAll(".btn-action");
+
+        actionButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const targetStatus = button.getAttribute("data-target-status") || button.dataset.target;
+
+                actionButtons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                card.setAttribute("data-status", targetStatus);
+
+                badge.textContent = targetStatus.charAt(0).toUpperCase() + targetStatus.slice(1);
+                badge.className = `status-badge status-${targetStatus}`;
+
+                updateMetricsDashboard();
+            });
+        });
+    });
+
+    updateMetricsDashboard();
+});
+</script>
+</body>
+</html>

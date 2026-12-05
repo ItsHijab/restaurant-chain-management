@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delicious Bites Cafe</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  
+ <style>
+  /* --- Visual Brand Palette System --- */
+:root {
+    --bg-main: #fbf9f6;          /* Creamy luxury tint from cafe aesthetic */
+    --text-dark: #2c2523;        /* Soft charcoal espresso tint */
+    --text-muted: #8c827e;       /* Earthy gray */
+    --accent-color: #bc7c64;     /* Terracotta brown feature color */
+    --accent-dark: #a3654f;
+    --card-bg: #ffffff;
+    --border-subtle: #f2ece8;
+}
+
+/* --- Global Configurations --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.brand-smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Serif Typography for Artistic Headers */
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* --- Navigation System Layout --- */
+.navbar {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px; /* Matched padding with reference */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(44, 37, 35, 0.02);
+}
+
+.site-logo {
+    width: 60px; /* Matched 60px with reference layout */
+    height: 60px;
+    object-fit: cover;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px; /* Matched gap with reference */
+}
+
+.nav-link-item {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.nav-link-item:hover, .nav-link-item.active {
+    color: var(--accent-color);
+}
+
+/* --- Welcome Hero Section --- */
+.hero-cover {
+    background: linear-gradient(rgba(44, 37, 35, 0.55), rgba(44, 37, 35, 0.55)), 
+                url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-filter-overlay {
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-filter-overlay h1 {
+    font-size: 52px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #eedcd3;
+    margin: 0 0 35px 0;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary-brand {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 12px 34px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0px; /* Sharp clean signature corners */
+    transition: all 0.3s ease;
+}
+
+.btn-primary-brand:hover {
+    background-color: #ffffff;
+    color: var(--text-dark);
+}
+
+/* --- Premium Login Block Section --- */
+.login-section {
+    padding: 90px 20px;
+    background-color: #fcfbf9; /* Slightly warmer container row background block */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-title-row {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.login-title-row h2 {
+    font-size: 38px;
+    color: var(--text-dark);
+}
+
+.decorative-accent-line {
+    width: 40px;
+    height: 1px;
+    background-color: var(--accent-color);
+    margin: 12px auto 0;
+}
+
+.login-card {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 360px;
+    padding: 40px 35px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 30px rgba(44, 37, 35, 0.03);
+    border-radius: 0px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid #dedede;
+    background-color: #faf9f7;
+    color: var(--text-dark);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--accent-color);
+    background-color: #ffffff;
+}
+
+.btn-submit-login {
+    background-color: var(--text-dark);
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit-login:hover {
+    background-color: var(--accent-color);
+}
+
+/* --- Brand Footer Area --- */
+.site-footer {
+    background-color: var(--text-dark);
+    color: #ffffff;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.footer-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.social-icon {
+    font-size: 20px;
+    color: #eedcd3;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.social-icon:hover {
+    color: var(--accent-color);
+}
+
+.footer-metadata {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    opacity: 0.75;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    .hero-filter-overlay h1 {
+        font-size: 36px;
+    }
+    .login-card {
+        padding: 30px 20px;
+    }
+}
+ </style>
+</head>
+<body class="brand-smooth-scroll">
+
+  <nav class="navbar">
+    <div class="nav-logo-zone">
+      <img src="food.png" alt="Logo" class="site-logo">
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link-item">Home</a>
+      <a href="#login" class="nav-link-item active">Login</a> <a href="menu.html" class="nav-link-item">Menu</a>
+      <a href="cart.html" class="nav-link-item">Cart</a>
+      <a href="signup.html" class="nav-link-item">Signup</a>
+      <a href="dashboard.html" class="nav-link-item">Dashboard</a> </div>
+  </nav>
+
+  <section class="hero-cover">
+    <div class="hero-filter-overlay">
+      <h1>Welcome to Delicious Bites</h1>
+      <p class="hero-quote">“Good food, good mood, good life.”</p>
+      <button id="hero-explore-btn" class="btn-primary-brand">Explore Menu</button>
+    </div>
+  </section>
+
+  <section id="login" class="login-section">
+    <div class="login-title-row">
+      <h2>Login</h2>
+      <div class="decorative-accent-line"></div>
+    </div>
+
+    <div class="login-card">
+      <form id="cafe-login-form">
+        <div class="input-group">
+          <label for="user-email">Email</label>
+          <input 
+            type="email" 
+            id="user-email" 
+            placeholder="Enter email address" 
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="user-password">Password</label>
+          <input 
+            type="password" 
+            id="user-password" 
+            placeholder="Enter password" 
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-submit-login">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-social-icons">
+      <i class="bi bi-facebook social-icon"></i>
+      <i class="bi bi-instagram social-icon"></i>
+      <i class="bi bi-twitter-x social-icon"></i>
+    </div>
+    <div class="footer-metadata">
+      IIUI Girls Campus H-10 | +92 3044567765 | info@gmail.com
+    </div>
+  </footer>
+
+  <script >
+    document.addEventListener("DOMContentLoaded", () => {
+    const exploreBtn = document.getElementById("hero-explore-btn");
+    const loginForm = document.getElementById("cafe-login-form");
+
+    // Smooth Scroll Navigation to Login Section
+    if (exploreBtn) {
+        exploreBtn.addEventListener("click", () => {
+            const loginSection = document.getElementById("login");
+            if (loginSection) {
+                loginSection.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    }
+});
+
+const loginForm = document.getElementById("cafe-login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault(); // Stop Page refresh 
+
+        const email = document.getElementById("user-email").value;
+        const password = document.getElementById("user-password").value;
+
+        try {
+            //Link API
+            const response = await fetch('http://localhost:5000/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(data.message); // Successful Alert!
+                
+                // Save Token to browser 
+                localStorage.setItem("authToken", data.token);
+                
+                // Redirect on Dashboard or menu page 
+                window.location.href = "menu.html"; 
+            } else {
+                alert(data.message); // Error alert for false data 
+            }
+        } catch (error) {
+            alert("Backend server active nahi hai. Pehle 'node server.js' run karein.");
+        }
+    });
+}
+  </script>
+</body>
+</html>
