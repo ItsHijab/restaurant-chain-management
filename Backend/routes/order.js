@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Order = require('../models/order');
+const Branch = require('../models/Branch');
 const { protect, checkRole, branchScope } = require('../middleware/auth');
 
 router.use(protect);
@@ -13,9 +14,19 @@ const scopeFor = (req) => {
 };
 
 // CREATE - order goes to the user's own branch
+// (super admin has no branch: uses body branch_id, or Main Branch by default)
 router.post('/', async (req, res) => {
     try {
-        const branch_id = req.user.role === 'super_admin' ? req.body.branch_id : req.user.branch_id;
+        let branch_id = req.user.branch_id;
+
+        if (req.user.role === 'super_admin') {
+            branch_id = req.body.branch_id;
+            if (!branch_id) {
+                const main = await Branch.findOne({ code: 'MAIN' });
+                branch_id = main ? main._id : undefined;
+            }
+        }
+
         const { student_id, student_name, items, total_amount } = req.body;
 
         const order = new Order({
