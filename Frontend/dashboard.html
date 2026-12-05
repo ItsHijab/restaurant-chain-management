@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="auth.js" data-guard="staff"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cafeteria Elegant Dashboard</title>
@@ -385,70 +386,216 @@ tr:hover {
         let salesChartInstance = null;
 let statusChartInstance = null;
 
+// ---- Login token (from home.html login) ----
+const token = localStorage.getItem('authToken');
+if (!token) {
+    alert('Please login first');
+    window.location.href = 'home.html';
+}
+const authHeader = { 'Authorization': 'Bearer ' + token };
+
 async function loadOrders() {
+
     try {
-        const response = await fetch('/api/orders');
-        const orders = await response.json();
-        
+
+        const response = await fetch(
+            'http://localhost:5000/api/orders',
+            { headers: authHeader }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+            alert('Session expired or access denied. Please login again.');
+            localStorage.removeItem('authToken');
+            window.location.href = 'home.html';
+            return;
+        }
+
+        const result = await response.json();
+
+        const orders = result.data;
+
         let totalOrders = orders.length;
         let pendingCount = 0;
         let totalRevenue = 0;
-        let itemSalesData = {}; 
+        let itemSalesData = {};
 
-        const tbody = document.getElementById('orders-table-body');
+        const tbody =
+            document.getElementById('orders-table-body');
+
         tbody.innerHTML = '';
 
         orders.forEach(order => {
-            if (order.status === 'Pending' || order.status === 'Preparing') pendingCount++;
+
+            if (
+                order.status === 'Pending' ||
+                order.status === 'Preparing'
+            ) {
+                pendingCount++;
+            }
+
             totalRevenue += order.total_amount;
 
             order.items.forEach(item => {
-                itemSalesData[item.item_name] = (itemSalesData[item.item_name] || 0) + item.quantity;
+
+                itemSalesData[item.item_name] =
+                    (itemSalesData[item.item_name] || 0)
+                    + item.quantity;
+
             });
 
             let statusClass = 'status-pending';
-            if(order.status === 'Preparing') statusClass = 'status-preparing';
-            if(order.status === 'Completed') statusClass = 'status-completed';
+
+            if(order.status === 'Preparing')
+                statusClass = 'status-preparing';
+
+            if(order.status === 'Completed')
+                statusClass = 'status-completed';
 
             tbody.innerHTML += `
                 <tr>
-                    <td><span style="font-weight:500;">${order.student_name}</span> <span style="color:#8c827e; font-size:11px;">(${order.student_id})</span></td>
-                    <td>${order.items.map(i => `${i.item_name} <span style="color: #bc7c64; font-weight:500;">x${i.quantity}</span>`).join(', ')}</td>
-                    <td style="font-weight: 500;">Rs. ${order.total_amount}</td>
-                    <td><span class="status-tag ${statusClass}">${order.status}</span></td>
                     <td>
-                        ${order.status !== 'Completed' ? `<button class="btn-ready" onclick="updateStatus('${order._id}', 'Completed')">Complete</button>` : '<span class="done-mark">✓ Done</span>'}
-                        <button class="btn-del" onclick="deleteOrder('${order._id}')" title="Delete Order"><i class="fas fa-trash"></i></button>
+                        <strong>${order.student_name}</strong>
+                        (${order.student_id})
+                    </td>
+
+                    <td>
+                        ${order.items.map(item =>
+                            `${item.item_name} x${item.quantity}`
+                        ).join(', ')}
+                    </td>
+
+                    <td>
+                        Rs. ${order.total_amount}
+                    </td>
+
+                    <td>
+                        <span class="status-tag ${statusClass}">
+                            ${order.status}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        ${
+                            order.status !== 'Completed'
+
+                            ?
+
+                            `<button
+                                class="btn-ready"
+                                onclick="updateStatus('${order._id}','Completed')"
+                            >
+                                Complete
+                            </button>`
+
+                            :
+
+                            `<span class="done-mark">
+                                ✓ Done
+                            </span>`
+                        }
+
+                        <button
+                            class="btn-del"
+                            onclick="deleteOrder('${order._id}')"
+                        >
+                            Delete
+                        </button>
+
                     </td>
                 </tr>
             `;
+
         });
 
-        document.getElementById('stat-total-orders').innerText = totalOrders;
-        document.getElementById('stat-pending-orders').innerText = pendingCount;
-        document.getElementById('stat-revenue').innerText = totalRevenue.toLocaleString();
+        document.getElementById(
+            'stat-total-orders'
+        ).innerText = totalOrders;
 
-        renderSimpleCharts(itemSalesData, pendingCount, totalOrders - pendingCount);
+        document.getElementById(
+            'stat-pending-orders'
+        ).innerText = pendingCount;
 
-    } catch (err) {
-        console.error("Error loading dashboard data:", err);
+        document.getElementById(
+            'stat-revenue'
+        ).innerText =
+            totalRevenue.toLocaleString();
+
+        renderSimpleCharts(
+            itemSalesData,
+            pendingCount,
+            totalOrders - pendingCount
+        );
+
     }
+
+    catch(err) {
+
+        console.error(err);
+
+        alert(
+            "Cannot connect to backend server"
+        );
+
+    }
+
 }
 
 async function updateStatus(id, newStatus) {
-    await fetch(`/api/orders/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus })
-    });
-    loadOrders();
+
+    try {
+
+        await fetch(`http://localhost:5000/api/orders/${id}`, {
+
+            method: 'PUT',
+
+            headers: {
+                'Content-Type': 'application/json',
+                ...authHeader
+            },
+
+            body: JSON.stringify({
+                status: newStatus
+            })
+
+        });
+
+        loadOrders();
+
+    } catch(err) {
+
+        console.error(err);
+        alert("Status update failed");
+
+    }
+
 }
 
 async function deleteOrder(id) {
+
     if(confirm("Permanently delete this order?")) {
-        await fetch(`/api/orders/${id}`, { method: 'DELETE' });
-        loadOrders();
+
+        try {
+
+            await fetch(
+                `http://localhost:5000/api/orders/${id}`,
+                {
+                    method: 'DELETE',
+                    headers: authHeader
+                }
+            );
+
+            loadOrders();
+
+        } catch(err) {
+
+            console.error(err);
+            alert("Delete failed");
+
+        }
+
     }
+
 }
 
 function renderSimpleCharts(salesData, pending, completed) {

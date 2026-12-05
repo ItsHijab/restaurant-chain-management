@@ -1,454 +1,487 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IIUI Cafeteria Menu</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        /* --- Visual Brand Palette --- */
-:root {
-    --bg-main: #fbf9f6;          /* Creamy luxury tint from cafe aesthetic */
-    --text-dark: #2c2523;        /* Soft charcoal espresso tint */
-    --text-muted: #8c827e;       /* Earthy gray */
-    --accent-color: #bc7c64;     /* Terracotta brown feature color */
-    --accent-dark: #a3654f;
-    --card-bg: #ffffff;
-    --border-subtle: #f2ece8;
-}
+      /* --- Visual Brand Palette --- */
+      :root {
+        --bg-main: #fbf9f6; /* Creamy luxury tint from cafe aesthetic */
+        --text-dark: #2c2523; /* Soft charcoal espresso tint */
+        --text-muted: #8c827e; /* Earthy gray */
+        --accent-color: #bc7c64; /* Terracotta brown feature color */
+        --accent-dark: #a3654f;
+        --card-bg: #ffffff;
+        --border-subtle: #f2ece8;
+      }
 
-/* --- Global Base Stylings --- */
-body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-dark);
-    margin: 0;
-    padding: 0;
-    -webkit-font-smoothing: antialiased;
-}
+      /* --- Global Base Stylings --- */
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+      }
 
-/* Serif Typography for Artistic Headers */
-h1, h2, h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
-    margin: 0;
-}
+      /* Serif Typography for Artistic Headers */
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 500;
+        margin: 0;
+      }
 
-/* --- Premium Unified Navigation Header System --- */
-.navbar {
-    background-color: var(--card-bg);
-    border-bottom: 1px solid var(--border-subtle);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 40px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 10px rgba(44, 37, 35, 0.02);
-}
+      /* --- Premium Unified Navigation Header System --- */
+      .navbar {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(44, 37, 35, 0.02);
+      }
 
-.site-logo {
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    display: block;
-}
+      .site-logo {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        display: block;
+      }
 
-.nav-links {
-    display: flex;
-    gap: 25px;
-}
+      .nav-links {
+        display: flex;
+        gap: 25px;
+      }
 
-.nav-link-item {
-    text-decoration: none;
-    color: var(--text-dark);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    transition: color 0.2s ease;
-}
+      .nav-link-item {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: color 0.2s ease;
+      }
 
-.nav-link-item:hover, .nav-link-item.active {
-    color: var(--accent-color);
-}
+      .nav-link-item:hover,
+      .nav-link-item.active {
+        color: var(--accent-color);
+      }
 
-/* --- Hero Section Header --- */
-.menu-hero {
-    background: linear-gradient(rgba(44, 37, 35, 0.65), rgba(44, 37, 35, 0.65)), 
-                url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600') center/cover no-repeat;
-    height: 320px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #ffffff;
-}
+      /* --- Hero Section Header --- */
+      .menu-hero {
+        background:
+          linear-gradient(rgba(44, 37, 35, 0.65), rgba(44, 37, 35, 0.65)),
+          url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600")
+            center/cover no-repeat;
+        height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #ffffff;
+      }
 
-.hero-overlay h1 {
-    font-size: 42px;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
+      .hero-overlay h1 {
+        font-size: 42px;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
 
-.hero-overlay p {
-    font-size: 15px;
-    font-weight: 300;
-    letter-spacing: 0.5px;
-    color: #eedcd3;
-    margin: 0;
-}
+      .hero-overlay p {
+        font-size: 15px;
+        font-weight: 300;
+        letter-spacing: 0.5px;
+        color: #eedcd3;
+        margin: 0;
+      }
 
-/* --- Content Container --- */
-.menu-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 60px 20px;
-}
+      /* --- Content Container --- */
+      .menu-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
 
-/* Center Title Aesthetic Block */
-.menu-header {
-    text-align: center;
-    margin-bottom: 50px;
-    position: relative;
-}
-
-.menu-header h2 {
-    font-size: 36px;
-    color: var(--text-dark);
-}
-
-.section-subtitle {
-    font-size: 13px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    letter-spacing: 1.5px;
-    margin: 8px 0 0 0;
-}
-
-.btn-dashboard {
-    position: absolute;
-    right: 0;
-    top: 10px;
-    display: inline-block;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    color: var(--accent-color);
-    border: 1px solid var(--accent-color);
-    padding: 8px 16px;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-}
-
-.btn-dashboard:hover {
-    background-color: var(--accent-color);
-    color: #ffffff;
-}
-
-/* --- Food Item Grid System --- */
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 25px;
-}
-
-.menu-card {
-    background: var(--card-bg);
-    border-radius: 8px; 
-    padding: 25px 15px; 
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    border: 1px solid #eaeaea;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center; 
-    text-align: center;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.menu-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-/* --- Small Uniform Square Container --- */
-.image-wrapper {
-    width: 160px;              
-    height: 160px;             
-    overflow: hidden;
-    background-color: #fcfbf9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;       
-}
-
-.image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;         
-    object-position: center;
-    transition: transform 0.4s ease;
-}
-
-.menu-card:hover .image-wrapper img {
-    transform: scale(1.03);
-}
-
-/* Content Details Space */
-.card-content {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-grow: 1;
-}
-
-.card-content h3 {
-    font-size: 19px;
-    color: var(--text-dark);
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.price {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin: 0 0 16px 0;
-    font-weight: 500;
-}
-
-/* Minimalistic Elegant Order Button */
-.btn-order {
-    background-color: #2563eb;  
-    color: #ffffff;
-    border: none;
-    padding: 8px 20px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    cursor: pointer;
-    width: 85%;
-    border-radius: 6px;
-    transition: background-color 0.2s ease;
-}
-
-.btn-order:hover {
-    background-color: #1d4ed8;
-}
-
-/* --- Responsive Layout Modifications --- */
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px 20px;
-    }
-    .menu-header {
-        margin-bottom: 80px;
-    }
-    .btn-dashboard {
+      /* Center Title Aesthetic Block */
+      .menu-header {
+        text-align: center;
+        margin-bottom: 50px;
         position: relative;
-        display: inline-block;
-        margin-top: 15px;
-        right: auto;
-        top: auto;
-    }
-    .hero-overlay h1 {
-        font-size: 32px;
-    }
-}
-    </style>
-</head>
-<body>
+      }
 
-  <nav class="navbar">
-    <div class="nav-logo-zone">
-      <img src="food.png" alt="Logo" class="site-logo">
-    </div>
-    <div class="nav-links">
-      <a href="home.html" class="nav-link-item">Home</a>
-      <a href="home.html#login" class="nav-link-item">Login</a>
-      <a href="menu.html" class="nav-link-item active">Menu</a> <a href="cart.html" class="nav-link-item">Cart</a>
-      <a href="signup.html" class="nav-link-item">Signup</a>
-      <a href="dashboard.html" class="nav-link-item">Dashboard</a> </div>
-  </nav>
+      .menu-header h2 {
+        font-size: 36px;
+        color: var(--text-dark);
+      }
+
+      .section-subtitle {
+        font-size: 13px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        letter-spacing: 1.5px;
+        margin: 8px 0 0 0;
+      }
+
+      /* Container to handle multiple action buttons on the right */
+      .dashboard-actions-group {
+        position: absolute;
+        right: 0;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-end;
+      }
+
+      .btn-dashboard {
+        display: inline-block;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+        padding: 8px 16px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .btn-dashboard:hover {
+        background-color: var(--accent-color);
+        color: #ffffff;
+      }
+
+      /* --- Food Item Grid System --- */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 25px;
+      }
+
+      .menu-card {
+        background: var(--card-bg);
+        border-radius: 8px;
+        padding: 25px 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #eaeaea;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      /* --- Small Uniform Square Container --- */
+      .image-wrapper {
+        width: 160px;
+        height: 160px;
+        overflow: hidden;
+        background-color: #fcfbf9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+      }
+
+      .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.4s ease;
+      }
+
+      .menu-card:hover .image-wrapper img {
+        transform: scale(1.03);
+      }
+
+      /* Content Details Space */
+      .card-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-grow: 1;
+      }
+
+      .card-content h3 {
+        font-size: 19px;
+        color: var(--text-dark);
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .price {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: 0 0 16px 0;
+        font-weight: 500;
+      }
+
+      /* Minimalistic Elegant Order Button */
+      .btn-order {
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 8px 20px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        width: 85%;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-order:hover {
+        background-color: #1d4ed8;
+      }
+
+      /* --- Responsive Layout Modifications --- */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+          padding: 15px 20px;
+        }
+        .menu-header {
+          margin-bottom: 120px;
+        }
+        .dashboard-actions-group {
+          position: relative;
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          width: 100%;
+          margin-top: 15px;
+          right: auto;
+          top: auto;
+          align-items: center;
+        }
+        .hero-overlay h1 {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo-zone">
+        <img src="food.png" alt="Logo" class="site-logo" />
+      </div>
+      <div class="nav-links">
+        <a href="home.html" class="nav-link-item">Home</a>
+        <a href="home.html#login" class="nav-link-item">Login</a>
+        <a href="menu.html" class="nav-link-item active">Menu</a>
+        <a href="cart.html" class="nav-link-item">Cart</a>
+        <a href="signup.html" class="nav-link-item">Signup</a>
+        <a href="dashboard.html" class="nav-link-item">Dashboard</a>
+      </div>
+    </nav>
 
     <header class="menu-hero">
-        <div class="hero-overlay">
-            <h1>A Cup of Inspiration to Make Your Day</h1>
-            <p>Fresh & delicious food delivered straight to your campus table</p>
-        </div>
+      <div class="hero-overlay">
+        <h1>A Cup of Inspiration to Make Your Day</h1>
+        <p>Fresh & delicious food delivered straight to your campus table</p>
+      </div>
     </header>
 
     <main class="menu-container">
-        <div class="menu-header">
-            <h2>Our Menu</h2>
-            <p class="section-subtitle">The Finest Selection at IIUI Campus Area</p>
-            <a href="dashboard.html" class="btn-dashboard">
-                <i class="fas fa-columns"></i> Staff Dashboard
-            </a>
+      <div class="menu-header">
+        <h2>Our Menu</h2>
+        <p class="section-subtitle">The Finest Selection at IIUI Campus Area</p>
+
+        <!-- Dashboard Actions Group (Dono buttons same theme ke sath) -->
+        <div class="dashboard-actions-group">
+          <a href="dashboard.html" class="btn-dashboard">
+            <i class="fas fa-columns"></i> Staff Dashboard
+          </a>
+          <a href="admin.html" class="btn-dashboard">
+            <i class="fas fa-user-shield"></i> Admin Dashboard
+          </a>
         </div>
-        
-        <div id="menu-list" class="menu-grid">
-            
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="biryani.jpg" alt="Biryani">
-                </div>
-                <div class="card-content">
-                    <h3>Biryani</h3>
-                    <p class="price">Rs. 200</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Biryani', 1, 200)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
+      </div>
 
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="tes.jpg" alt="Chai (Tea)">
-                </div>
-                <div class="card-content">
-                    <h3>Chai (Tea)</h3>
-                    <p class="price">Rs. 50</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Chai', 1, 50)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="icecream.jpg" alt="Ice Cream">
-                </div>
-                <div class="card-content">
-                    <h3>Ice Cream</h3>
-                    <p class="price">Rs. 50</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Ice Cream', 1, 50)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="macroni.jpg" alt="Macaronis">
-                </div>
-                <div class="card-content">
-                    <h3>Macaronis</h3>
-                    <p class="price">Rs. 150</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Macaronis', 1, 150)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="spegattis.jpg" alt="Spaghettis">
-                </div>
-                <div class="card-content">
-                    <h3>Spaghettis</h3>
-                    <p class="price">Rs. 150</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Spaghettis', 1, 150)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="sandwich.jpg" alt="Sandwich">
-                </div>
-                <div class="card-content">
-                    <h3>Sandwich</h3>
-                    <p class="price">Rs. 150</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Sandwich', 1, 150)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="samosa.jpg" alt="Samosa">
-                </div>
-                <div class="card-content">
-                    <h3>Samosa</h3>
-                    <p class="price">Rs. 50</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Samosa', 1, 50)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="roll.jpg" alt="Vegetable Roll">
-                </div>
-                <div class="card-content">
-                    <h3>Vegetable Roll</h3>
-                    <p class="price">Rs. 40</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Vegetable Roll', 1, 40)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <div class="image-wrapper">
-                    <img src="fries.jpg" alt="Fries">
-                </div>
-                <div class="card-content">
-                    <h3>Fries</h3>
-                    <p class="price">Rs. 100</p>
-                    <button onclick="placeOrder('101', 'Ali', 'Fries', 1, 100)" class="btn-order">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-
+      <div id="menu-list" class="menu-grid">
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="biryani.jpg" alt="Biryani" />
+          </div>
+          <div class="card-content">
+            <h3>Biryani</h3>
+            <p class="price">Rs. 200</p>
+            <button onclick="addToCart('Biryani', 200)" class="btn-order">
+              Add To Cart
+            </button>
+          </div>
         </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="tes.jpg" alt="Chai (Tea)" />
+          </div>
+          <div class="card-content">
+            <h3>Chai (Tea)</h3>
+            <p class="price">Rs. 50</p>
+            <button onclick="addToCart('Chai', 50)" class="btn-order">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="icecream.jpg" alt="Ice Cream" />
+          </div>
+          <div class="card-content">
+            <h3>Ice Cream</h3>
+            <p class="price">Rs. 50</p>
+            <button onclick="addToCart('Ice Cream', 50)" class="btn-order">
+              Add To cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="macroni.jpg" alt="Macaronis" />
+          </div>
+          <div class="card-content">
+            <h3>Macaronis</h3>
+            <p class="price">Rs. 150</p>
+            <button onclick="addToCart('Macaronis', 150)" class="btn-order">
+              Add To cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="spegattis.jpg" alt="Spaghettis" />
+          </div>
+          <div class="card-content">
+            <h3>Spaghettis</h3>
+            <p class="price">Rs. 150</p>
+            <button onclick="addToCart('Spaghettis', 150)" class="btn-order">
+              Add To cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="sandwich.jpg" alt="Sandwich" />
+          </div>
+          <div class="card-content">
+            <h3>Sandwich</h3>
+            <p class="price">Rs. 150</p>
+            <button onclick="addToCart('Sandwich', 150)" class="btn-order">
+              Add To cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="samosa.jpg" alt="Samosa" />
+          </div>
+          <div class="card-content">
+            <h3>Samosa</h3>
+            <p class="price">Rs. 50</p>
+            <button onclick="addToCart('Samosa', 50)" class="btn-order">
+              Add To cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="roll.jpg" alt="Vegetable Roll" />
+          </div>
+          <div class="card-content">
+            <h3>Vegetable Roll</h3>
+            <p class="price">Rs. 40</p>
+            <button
+              onclick="addToCart('Vegetable Roll', 40)"
+              class="btn-order"
+            >
+              Add To cart
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="image-wrapper">
+            <img src="fries.jpg" alt="Fries" />
+          </div>
+          <div class="card-content">
+            <h3>Fries</h3>
+            <p class="price">Rs. 100</p>
+            <button onclick="addToCart('Fries', 100)" class="btn-order">
+              Add To cart
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
 
-    <script >
-async function placeOrder(studentId, studentName, itemName, qty, price) {
-    const orderData = {
-        student_id: studentId,
-        student_name: studentName,
-        items: [{ item_name: itemName, quantity: qty, price: price }],
-        total_amount: qty * price
-    };
+    <script>
+      const user = JSON.parse(localStorage.getItem("user"));
 
-    try {
-        const response = await fetch('/api/orders', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json' 
-            },
-            body: JSON.stringify(orderData)
-        });
-        
-        const result = await response.json();
-        
-        if (result.success) {
-            alert(`Success! Your order for ${itemName} has been placed.`);
+      if (!user) {
+        alert("Please login first");
+        window.location.href = "home.html";
+      }
+
+      function addToCart(itemName, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const existingItem = cart.find((item) => item.item_name === itemName);
+
+        if (existingItem) {
+          existingItem.quantity++;
         } else {
-            alert("Something went wrong. Please try again.");
+          cart.push({
+            item_name: itemName,
+            quantity: 1,
+            price: price,
+          });
         }
-    } catch (err) {
-        console.error("Order submission failure:", err);
-        alert("Network communication error. Failed to reach ordering terminal.");
-    }
-}
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(itemName + " added to cart");
+      }
     </script>
+    <script src="auth.js"></script>
 </body>
 </html>
