@@ -45,6 +45,8 @@
 
         if (!STAFF.includes(role)) hide('a[href*="dashboard.html"]');
         if (!ADMIN.includes(role)) hide('a[href*="admin.html"]');
+        if (!STAFF.includes(role)) hide('a[href*="inventory.html"]');
+        if (!ADMIN.includes(role)) hide('a[href*="reports.html"]');
 
         const nav = document.querySelector('.nav-links');
         if (payload) {

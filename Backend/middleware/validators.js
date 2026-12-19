@@ -63,4 +63,16 @@ const orderRules = [
     body('student_id').optional().trim().escape()
 ];
 
-module.exports = { validate, loginRules, signupRules, userRules, branchRules, orderRules };
+const inventoryRules = [
+    body('item_name').isString().withMessage('Item name must be text')
+        .trim().notEmpty().withMessage('Item name is required')
+        .isLength({ max: 50 }).withMessage('Item name is too long').escape(),
+    body('category').optional().isString().trim().isLength({ max: 30 }).escape(),
+    body('quantity').optional().isFloat({ min: 0 }).withMessage('Quantity must be 0 or more'),
+    body('unit').optional().isString().trim().isLength({ max: 15 }).escape(),
+    body('reorder_level').optional().isFloat({ min: 0 }).withMessage('Reorder level must be 0 or more'),
+    body('cost_per_unit').optional().isFloat({ min: 0 }).withMessage('Cost must be 0 or more'),
+    body('branch_id').optional().isMongoId().withMessage('Invalid branch_id')
+];
+
+module.exports = { validate, loginRules, signupRules, userRules, branchRules, orderRules, inventoryRules };

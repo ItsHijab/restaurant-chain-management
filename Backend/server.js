@@ -13,11 +13,13 @@ const Order = require('./models/order');
 const orderRoutes = require('./routes/order');
 const branchRoutes = require('./routes/branch');
 const userRoutes = require('./routes/user');
+const inventoryRoutes = require('./routes/inventory');
+const reportRoutes = require('./routes/report');
 const { protect, checkRole } = require('./middleware/auth');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
 const { applySecurity, loginLimiter } = require('./middleware/security');
 const {
-    validate, loginRules, signupRules, userRules, branchRules, orderRules
+    validate, loginRules, signupRules, userRules, branchRules, orderRules, inventoryRules
 } = require('./middleware/validators');
 
 if (!process.env.JWT_SECRET) {
@@ -240,11 +242,15 @@ app.get("/menu", async (req, res) => {
 app.post('/api/branches', branchRules, validate);
 app.post('/api/users', userRules, validate);
 app.post('/api/orders', orderRules, validate);
+app.post('/api/inventory', inventoryRules, validate);
+app.put('/api/inventory/:id', inventoryRules, validate);
 
 //  API ROUTES
 app.use('/api/orders', orderRoutes);
 app.use('/api/branches', branchRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/inventory', inventoryRoutes);
+app.use('/api/reports', reportRoutes);
 
 //  FRONTEND ROUTES
 app.get('/dashboard', (req, res) => {

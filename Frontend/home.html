@@ -284,6 +284,22 @@
           padding: 30px 20px;
         }
       }
+
+      .login-error {
+        display: none;
+        background-color: #fdecea;
+        color: #b71c1c;
+        border: 1px solid #f5c2c0;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .login-error.show {
+        display: block;
+      }
     </style>
   </head>
   <body class="brand-smooth-scroll">
@@ -298,6 +314,8 @@
         <a href="cart.html" class="nav-link-item">Cart</a>
         <a href="signup.html" class="nav-link-item">Signup</a>
         <a href="dashboard.html" class="nav-link-item">Dashboard</a>
+        <a href="inventory.html" class="nav-link-item">Inventory</a>
+        <a href="reports.html" class="nav-link-item">Reports</a>
       </div>
     </nav>
 
@@ -318,7 +336,8 @@
       </div>
 
       <div class="login-card">
-        <form id="cafe-login-form">
+        <form id="cafe-login-form" novalidate>
+          <div id="login-error" class="login-error" role="alert"></div>
           <div class="input-group">
             <label for="user-email">Email</label>
             <input
@@ -375,16 +394,60 @@
       });
 
       const loginForm = document.getElementById("cafe-login-form");
+      const loginError = document.getElementById("login-error");
+      const emailInput = document.getElementById("user-email");
+      const passwordInput = document.getElementById("user-password");
+
+      function showLoginError(message) {
+        if (loginError) {
+          loginError.textContent = message;
+          loginError.classList.add("show");
+        } else {
+          alert(message);
+        }
+      }
+
+      function clearLoginError() {
+        if (loginError) {
+          loginError.textContent = "";
+          loginError.classList.remove("show");
+        }
+      }
+
+      if (emailInput) emailInput.addEventListener("input", clearLoginError);
+      if (passwordInput) passwordInput.addEventListener("input", clearLoginError);
 
       if (loginForm) {
         loginForm.addEventListener("submit", async (event) => {
           event.preventDefault(); // Stop Page refresh
+          clearLoginError();
 
-          const email = document.getElementById("user-email").value;
-          const password = document.getElementById("user-password").value;
+          const email = emailInput.value.trim();
+          const password = passwordInput.value;
+
+          if (!email && !password) {
+            showLoginError("Please enter your email and password.");
+            emailInput.focus();
+            return;
+          }
+          if (!email) {
+            showLoginError("Please enter your email address.");
+            emailInput.focus();
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showLoginError("Please enter a valid email address.");
+            emailInput.focus();
+            return;
+          }
+          if (!password) {
+            showLoginError("Please enter your password.");
+            passwordInput.focus();
+            return;
+          }
 
           try {
-            //Link API
+            // Link API
             const response = await fetch(
               "http://localhost:5000/api/auth/login",
               {
@@ -394,19 +457,32 @@
               },
             );
 
-            const data = await response.json();
+            let data = {};
+            try {
+              data = await response.json();
+            } catch (_) {
+              data = {};
+            }
 
-            if (data.success) {
+            if (response.ok && data.success) {
               localStorage.setItem("authToken", data.token);
-
               localStorage.setItem("user", JSON.stringify(data.user));
-
               alert(data.message);
-
               window.location.href = "menu.html";
+            } else {
+              const validationMsg = Array.isArray(data.errors) && data.errors.length
+                ? data.errors.map((e) => e.msg || e.message).filter(Boolean).join(" ")
+                : "";
+              showLoginError(
+                data.message ||
+                  validationMsg ||
+                  "Invalid email or password. Please try again.",
+              );
             }
           } catch (error) {
-            alert("Backend server is not active. Please run 'node server.js' ");
+            showLoginError(
+              "Backend server is not active. Please run 'npm start' in the Backend folder.",
+            );
           }
         });
       }
