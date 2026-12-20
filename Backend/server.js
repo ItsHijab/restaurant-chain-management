@@ -42,7 +42,7 @@ const LOCK_TIME = 15 * 60 * 1000; // 15 minutes
 
 //  MIDDLEWARES
 app.use(express.json({ limit: '10kb' }));
-applySecurity(app);
+applySecurity(app);   // Helmet, CORS, mongoSanitize, xssSanitize (XSS), rate limit
 app.use(morgan('combined', { stream: logger.stream }));   // HTTP request logging -> Winston
 
 //  SEED DATA (main branch, old records, super admin, menu)

@@ -86,6 +86,35 @@ async function main() {
         }
     }
 
+    // ---------- (d) XSS protection ----------
+    console.log('\n--- (d) XSS input sanitization ---');
+    // The <script> block is removed, so the name becomes empty and validation rejects it (400)
+    r = await http.post('/signup', { fullname: '<script>alert(1)</script>', email: 'qa.xss.' + Date.now() + '@test.com', phone: '03001234567', password: 'QaTest1234' });
+    check('XSS signup name "<script>alert(1)</script>" stripped and rejected (400)', r.status === 400, r.status + ' ' + (r.data && r.data.message));
+
+    if (QA_EMAIL) {
+        const admin = await http.post('/api/auth/login', { email: QA_EMAIL, password: QA_PASSWORD });
+        if (admin.status === 200) {
+            const auth = { headers: { Authorization: 'Bearer ' + admin.data.token } };
+            // /addmenu has no validator, so this checks the xssSanitize middleware itself
+            const marker = 'QA XSS ' + Date.now();
+            const branches = await http.get('/api/branches', auth);
+            const branchId = branches.data && branches.data.data && branches.data.data[0] && branches.data.data[0]._id;
+            const added = await http.post('/addmenu', {
+                name: '<script>alert(1)</script>' + marker + '<img src=x onerror=alert(2)>',
+                price: 10,
+                image: 'test.jpg',
+                branch_id: branchId
+            }, auth);
+            const menu = await http.get('/menu');
+            const saved = Array.isArray(menu.data) ? menu.data.find(m => String(m.name).includes(marker)) : null;
+            const clean = !!saved && saved.name === marker && !/[<>]|script|onerror/i.test(saved.name);
+            check('XSS payload in menu item name is stripped before saving', added.status === 200 && clean, saved ? 'saved as "' + saved.name + '"' : 'not found (' + added.status + ')');
+        } else {
+            check('XSS payload in menu item name is stripped before saving', false, 'Super Admin login failed (' + admin.status + ')');
+        }
+    }
+
     console.log('\nResult: ' + passed + ' passed, ' + failed + ' failed');
     process.exit(failed ? 1 : 0);
 }

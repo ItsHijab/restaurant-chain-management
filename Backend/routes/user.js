@@ -4,6 +4,7 @@ const router = express.Router();
 const User = require('../models/User');
 const Branch = require('../models/Branch');
 const { protect, checkRole, branchScope } = require('../middleware/auth');
+const { logAudit } = require('../middleware/auditLogger');
 
 router.use(protect);
 
@@ -15,6 +16,7 @@ router.post('/', checkRole('super_admin', 'branch_manager'), async (req, res) =>
 
         if (req.user.role === 'branch_manager') {
             if (role !== 'staff') {
+                await logAudit(req, { action: 'USER_CREATE', details: `Refused: branch managers can only add staff (tried role ${role})`, status: 'BLOCKED' });
                 return res.status(403).json({ success: false, message: 'Branch managers can only add staff' });
             }
             branch_id = req.user.branch_id;
@@ -26,7 +28,10 @@ router.post('/', checkRole('super_admin', 'branch_manager'), async (req, res) =>
         if (!branch) return res.status(400).json({ success: false, message: 'Branch not found' });
 
         const exists = await User.findOne({ email });
-        if (exists) return res.status(400).json({ success: false, message: 'Email already exists' });
+        if (exists) {
+            await logAudit(req, { action: 'USER_CREATE', details: 'User create failed: email already exists (' + email + ')', status: 'FAILED', branch_id });
+            return res.status(400).json({ success: false, message: 'Email already exists' });
+        }
 
         const user = await User.create({
             fullname,
@@ -35,6 +40,13 @@ router.post('/', checkRole('super_admin', 'branch_manager'), async (req, res) =>
             password: await bcrypt.hash(password, 10),
             role,
             branch_id
+        });
+
+        await logAudit(req, {
+            action: 'USER_CREATE',
+            target: String(user._id),
+            details: `Added user ${user.email} (${user.role}) to branch ${branch.name} (${branch.code})`,
+            branch_id: user.branch_id
         });
 
         res.status(201).json({

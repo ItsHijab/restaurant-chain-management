@@ -12,7 +12,7 @@ The system supports multiple branches with role-based access: **Super Admin**, *
 - A **Super Admin** manages all branches.
 - A **Branch Manager** and **Staff** only see and manage data of their own branch.
 - **Customers** can sign up, view the menu and place orders.
-- Security controls: JWT login, bcrypt password hashing, Helmet headers, CORS, rate limiting, express-validator input validation, mongo-sanitize (NoSQL injection protection) and account lockout after 5 wrong passwords.
+- Security controls: JWT login, bcrypt password hashing, Helmet headers, CORS, rate limiting, express-validator input validation, mongo-sanitize (NoSQL injection protection), server-side XSS input sanitization and account lockout after 5 wrong passwords.
 
 ## 2. Features
 
@@ -51,11 +51,12 @@ restaurant-chain-management/
 │   ├── models/          User, Branch, menu, order, Inventory, Employee, AuditLog
 │   ├── routes/          branch, user, order, inventory, report, employee, audit, backup
 │   ├── services/        backupService.js (mongodump / JSON snapshot + node-cron)
-│   ├── scripts/         verifyControls.js, postman_collection.json
+│   ├── scripts/         verifyControls.js, seedDemoData.js, postman_collection.json
 │   ├── logs/            app.log, error.log (created automatically)
 │   ├── backups/         saved backups (created automatically)
 │   ├── .env             your local settings (never commit)
 │   └── server.js
+├── Database/            restaurant_chain_3branches.json (database file: structure + dummy data for 3 branches)
 ├── Frontend/            home, signup, menu, cart, dashboard, admin, inventory, reports,
 │                        employees, logs, backup pages + auth.js
 └── README.md
@@ -89,14 +90,57 @@ restaurant-chain-management/
    npm start
    ```
    You should see `MongoDB Connected`, `Daily backup scheduled at 2:00 AM` and `Server is live on port 5000`.
-4. Open `Frontend/home.html` in the browser (or with VS Code Live Server) and login as Super Admin with the email/password from `.env`.
+4. (Optional, recommended for demo) Create the 3 demo branches and a test login for every role:
+   ```
+   node scripts/seedDemoData.js
+   ```
+   See section 5 for details and the test logins.
+5. Open `Frontend/home.html` in the browser (or with VS Code Live Server) and login as Super Admin with the email/password from `.env` (or `super.admin@gmail.com` / `admin@123` after seeding).
 
 ### Optional: MongoDB Database Tools (Windows)
 1. Download "MongoDB Command Line Database Tools" from the MongoDB website.
 2. Add the `bin` folder (for example `C:\Program Files\MongoDB\Tools\100\bin`) to the Windows PATH.
 3. Check with `mongodump --version`. The Backup page shows whether the tools are detected.
 
-## 5. API Endpoints
+## 5. Demo Data: 3 Branches and Test Logins
+
+### Seed script
+From the `Backend` folder (with `Backend/.env` set up) run:
+```
+node scripts/seedDemoData.js
+```
+The script is **safe to run many times**. It never deletes or overwrites existing data and does not create duplicates. It makes sure that:
+- **3 branches** exist: **Main Branch** (`MAIN`, Islamabad), **Lahore Branch** (`LHR`, Gulberg, Lahore) and **Karachi Branch** (`KHI`, Clifton, Karachi)
+- a **test login for every role** exists (an email that already exists is skipped, so your own Super Admin password is not changed)
+- each branch has a menu, 3 employees, 4 stock items (at least 1 low-stock item) and 3 sample orders, added only if that branch has none yet
+
+At the end it prints a summary of the 3 branches and all test logins.
+
+### Test Logins for Every Role
+
+| Role | Branch | Email | Password |
+|---|---|---|---|
+| Super Admin | All branches | `super.admin@gmail.com` | `admin@123` |
+| Branch Manager | Main Branch (Islamabad) | `manager.isb@deliciousbites.com` | `Manager@123` |
+| Branch Manager | Lahore Branch | `manager.lhr@deliciousbites.com` | `Manager@123` |
+| Branch Manager | Karachi Branch | `manager.khi@deliciousbites.com` | `Manager@123` |
+| Staff | Main Branch (Islamabad) | `staff.isb@deliciousbites.com` | `Staff@123` |
+| Staff | Lahore Branch | `staff.lhr@deliciousbites.com` | `Staff@123` |
+| Staff | Karachi Branch | `staff.khi@deliciousbites.com` | `Staff@123` |
+| Customer | Main Branch (Islamabad) | `customer@deliciousbites.com` | `Customer@123` |
+
+Note: if your `.env` creates the Super Admin with another email, that login also keeps working.
+
+### Database file
+`Database/restaurant_chain_3branches.json` is the database file for submission. It contains the structure (collections and indexes) and dummy data for all 3 branches: `branches`, `users` (passwords stored as bcrypt hashes), `menus`, `employees`, `inventories`, `orders` and `auditlogs`. It uses MongoDB Extended JSON, the same format as the system's own backups.
+
+To load it into an empty MongoDB database (optional), each collection can be imported with `mongoimport`, for example:
+```
+mongoimport --uri="mongodb://localhost:27017/restaurant_chain" --collection=branches --jsonArray --file=branches.json
+```
+where `branches.json` is the `branches` array copied out of the file. The easier way to get the same 3 branches and data is to run `node scripts/seedDemoData.js`.
+
+## 6. API Endpoints
 
 All `/api` routes (except login, signup and the public branch list) need the header `Authorization: Bearer <token>`.
 
@@ -154,7 +198,9 @@ Reports accept `?branch_id=` (Super Admin), `?from=YYYY-MM-DD` and `?to=YYYY-MM-
 |---|---|---|
 | GET | `/api/audit-logs?branch_id=&action=&role=&status=&limit=` | Super Admin (all), Branch Manager (own branch) |
 
-Logged actions include: `LOGIN_SUCCESS`, `LOGIN_FAILED`, `LOGIN_BLOCKED`, `ACCOUNT_LOCKED`, `REGISTER`, `ORDER_CREATE`, `ORDER_STATUS`, `INVENTORY_CREATE/UPDATE/QUANTITY/DELETE`, `EMPLOYEE_CREATE/UPDATE/DELETE`, `REPORT_EXPORT_CSV`, `REPORT_EXPORT_PDF`, `BACKUP_CREATE/RESTORE/DELETE`.
+Logged actions include: `LOGIN_SUCCESS`, `LOGIN_FAILED`, `LOGIN_BLOCKED`, `ACCOUNT_LOCKED`, `REGISTER`, `BRANCH_CREATE`, `BRANCH_UPDATE`, `BRANCH_DELETE`, `USER_CREATE`, `ORDER_CREATE`, `ORDER_STATUS`, `INVENTORY_CREATE/UPDATE/QUANTITY/DELETE`, `EMPLOYEE_CREATE/UPDATE/DELETE`, `REPORT_EXPORT_CSV`, `REPORT_EXPORT_PDF`, `BACKUP_CREATE/RESTORE/DELETE`.
+
+Adding, updating and deleting branches and adding new users (Branch Managers / Staff) are recorded with date and time, user, branch, action and IP address, including refused or failed attempts. Logs can be viewed but there is no API to edit or delete them.
 
 Log files: `Backend/logs/app.log` (all logs and HTTP requests) and `Backend/logs/error.log` (errors only).
 
@@ -168,7 +214,7 @@ Log files: `Backend/logs/app.log` (all logs and HTTP requests) and `Backend/logs
 
 Automatic backup runs every day at **2:00 AM** using node-cron (`0 2 * * *`). Backups are stored in `Backend/backups/`.
 
-## 6. QA & Security Control Verification
+## 7. QA & Security Control Verification
 
 1. Start the backend (`npm start`).
 2. In another terminal in `Backend` run:
@@ -179,6 +225,7 @@ Automatic backup runs every day at **2:00 AM** using node-cron (`0 2 * * *`). Ba
    - **Helmet headers** are present and `X-Powered-By` is hidden
    - **Invalid / malformed bodies** are rejected with 400 by express-validator and mongo-sanitize (including a NoSQL injection login)
    - **Account lockout**: a temporary test customer is created, 5 wrong passwords lock it (423), and the lock is recorded in the audit logs
+   - **XSS protection**: a `<script>` name is stripped and rejected, and a script / `onerror` payload sent in a menu item name is removed before it is saved
 
    It prints `[PASS]` / `[FAIL]` for every check.
 
@@ -187,7 +234,20 @@ Automatic backup runs every day at **2:00 AM** using node-cron (`0 2 * * *`). Ba
 2. Set the variables `superAdminEmail` and `superAdminPassword`.
 3. Run **1. Auth → Login as Super Admin** first (it saves the token), then run the other folders.
 
-## 7. Demo Walkthrough (OBS Recording Checklist)
+## 8. Security Summary
+
+| Control | How it is done |
+|---|---|
+| Password hashing | `bcryptjs` (salt rounds 10), passwords are never stored as plain text |
+| Authentication | JWT token (`Authorization: Bearer <token>`), expires in 1 hour |
+| Role and branch check | Checked on the server for every request (`middleware/auth.js`), branch users only get their own branch data |
+| NoSQL injection | `express-mongo-sanitize` removes `$` and `.` keys, express-validator checks types |
+| XSS | `xssSanitize` (`middleware/security.js`) cleans `req.body`, `req.query` and `req.params` on the server: removes `<script>` blocks, HTML tags, `javascript:` links and `on...=` event handlers. Password fields are not changed. Many fields are also escaped by express-validator |
+| Brute force | Login rate limit per IP and account lock for 15 minutes after 5 wrong passwords |
+| HTTP headers | `helmet`, `X-Powered-By` hidden, CORS allow-list |
+| Audit logs | Important actions, including branch and user changes, are saved in the `auditlogs` collection |
+
+## 9. Demo Walkthrough (OBS Recording Checklist)
 
 1. Start the backend and show `Server is live on port 5000`.
 2. Login as **Super Admin** and show the dashboard.

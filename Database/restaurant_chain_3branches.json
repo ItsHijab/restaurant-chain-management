@@ -1,0 +1,2506 @@
+{
+  "database": "restaurant_chain",
+  "description": "Restaurant Chain Management System - database file with structure and dummy data for 3 branches (Main Branch - Islamabad, Lahore Branch, Karachi Branch). MongoDB Extended JSON (canonical), the same format the system uses for its backups.",
+  "exportedAt": "2026-12-20T10:14:15.955Z",
+  "branches": [
+    {
+      "name": "Main Branch",
+      "code": "MAIN",
+      "city": "Islamabad",
+      "address": "IIU Campus"
+    },
+    {
+      "name": "Lahore Branch",
+      "code": "LHR",
+      "city": "Lahore",
+      "address": "Gulberg, Lahore"
+    },
+    {
+      "name": "Karachi Branch",
+      "code": "KHI",
+      "city": "Karachi",
+      "address": "Clifton, Karachi"
+    }
+  ],
+  "collections": {
+    "branches": [
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "name": "Main Branch",
+        "code": "MAIN",
+        "city": "Islamabad",
+        "address": "IIU Campus",
+        "phone": "051-1111111",
+        "status": "Active",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651536"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651536"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "name": "Lahore Branch",
+        "code": "LHR",
+        "city": "Lahore",
+        "address": "Gulberg, Lahore",
+        "phone": "042-1111111",
+        "status": "Active",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651544"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651544"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "name": "Karachi Branch",
+        "code": "KHI",
+        "city": "Karachi",
+        "address": "Clifton, Karachi",
+        "phone": "021-1111111",
+        "status": "Active",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651548"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651548"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ],
+    "users": [
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab5"
+        },
+        "fullname": "Super Admin",
+        "email": "super.admin@gmail.com",
+        "phone": "03000000000",
+        "password": "$2a$10$ewJaoiJ04/acP.3A67XXnulC3dL3bghA9CV2xRLoXLAUhicfjjShi",
+        "role": "super_admin",
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651635"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651635"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab8"
+        },
+        "fullname": "Islamabad Branch Manager",
+        "email": "manager.isb@deliciousbites.com",
+        "phone": "03001110001",
+        "password": "$2a$10$EyOLSw.2U0ZGdvaKag5G7OYGrv1fOy31IR5G4pMv1eKBn1D2MXTHq",
+        "role": "branch_manager",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651727"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651727"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abb"
+        },
+        "fullname": "Lahore Branch Manager",
+        "email": "manager.lhr@deliciousbites.com",
+        "phone": "03001110002",
+        "password": "$2a$10$IJcytcuqruusbbTXA3w5yOp2kPKsaw12suvVOEMAazci/E5YYldsm",
+        "role": "branch_manager",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651806"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651806"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abe"
+        },
+        "fullname": "Karachi Branch Manager",
+        "email": "manager.khi@deliciousbites.com",
+        "phone": "03001110003",
+        "password": "$2a$10$u7BJBLVJrHMdfAbPiAiuQuV//WCXk9JuEJyQOkHNn.ssqzweIURFy",
+        "role": "branch_manager",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651884"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651884"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ac1"
+        },
+        "fullname": "Islamabad Staff",
+        "email": "staff.isb@deliciousbites.com",
+        "phone": "03002220001",
+        "password": "$2a$10$oVdbrunH4FaiBvx8rEp1pe3jE0m1bsbtnLTj35m7xP.1ktwgWyuuq",
+        "role": "staff",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761651963"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761651963"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ac4"
+        },
+        "fullname": "Lahore Staff",
+        "email": "staff.lhr@deliciousbites.com",
+        "phone": "03002220002",
+        "password": "$2a$10$71t/gKqoSixRFTxhX76yx.vQpwTYZe1QTdCYiIGMXJsjN5PC9nlZq",
+        "role": "staff",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652042"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652042"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ac7"
+        },
+        "fullname": "Karachi Staff",
+        "email": "staff.khi@deliciousbites.com",
+        "phone": "03002220003",
+        "password": "$2a$10$KYBJzZ17Wy8LB1WbaQygTOhFv5Hqd3ukrcMtK1NUDCAQraHWi7Mbi",
+        "role": "staff",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652120"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652120"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8aca"
+        },
+        "fullname": "Demo Customer",
+        "email": "customer@deliciousbites.com",
+        "phone": "03003330001",
+        "password": "$2a$10$WqaVxPYhgw0oBQ.8Z6GoRO5zlL.s2cpBG5Q6dJ.Si.OuRlFoXAPQG",
+        "role": "customer",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "loginAttempts": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652198"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652198"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ],
+    "menus": [
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8acd"
+        },
+        "name": "Biryani",
+        "price": {
+          "$numberInt": "200"
+        },
+        "image": "biryani.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ace"
+        },
+        "name": "Chai",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "tes.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8acf"
+        },
+        "name": "Ice Cream",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "icecream.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad0"
+        },
+        "name": "Macaronis",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "macroni.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad1"
+        },
+        "name": "Spaghettis",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "spegattis.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad2"
+        },
+        "name": "Sandwich",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "sandwich.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad3"
+        },
+        "name": "Samosa",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "samosa.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad4"
+        },
+        "name": "Vegetable Roll",
+        "price": {
+          "$numberInt": "40"
+        },
+        "image": "roll.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad5"
+        },
+        "name": "Fries",
+        "price": {
+          "$numberInt": "100"
+        },
+        "image": "fries.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652203"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af2"
+        },
+        "name": "Biryani",
+        "price": {
+          "$numberInt": "200"
+        },
+        "image": "biryani.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af3"
+        },
+        "name": "Chai",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "tes.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af4"
+        },
+        "name": "Ice Cream",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "icecream.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af5"
+        },
+        "name": "Macaronis",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "macroni.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af6"
+        },
+        "name": "Spaghettis",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "spegattis.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af7"
+        },
+        "name": "Sandwich",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "sandwich.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652223"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af8"
+        },
+        "name": "Samosa",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "samosa.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652224"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652224"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8af9"
+        },
+        "name": "Vegetable Roll",
+        "price": {
+          "$numberInt": "40"
+        },
+        "image": "roll.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652224"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652224"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8afa"
+        },
+        "name": "Fries",
+        "price": {
+          "$numberInt": "100"
+        },
+        "image": "fries.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652224"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652224"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b17"
+        },
+        "name": "Biryani",
+        "price": {
+          "$numberInt": "200"
+        },
+        "image": "biryani.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b18"
+        },
+        "name": "Chai",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "tes.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b19"
+        },
+        "name": "Ice Cream",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "icecream.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b1a"
+        },
+        "name": "Macaronis",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "macroni.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b1b"
+        },
+        "name": "Spaghettis",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "spegattis.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b1c"
+        },
+        "name": "Sandwich",
+        "price": {
+          "$numberInt": "150"
+        },
+        "image": "sandwich.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b1d"
+        },
+        "name": "Samosa",
+        "price": {
+          "$numberInt": "50"
+        },
+        "image": "samosa.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b1e"
+        },
+        "name": "Vegetable Roll",
+        "price": {
+          "$numberInt": "40"
+        },
+        "image": "roll.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b1f"
+        },
+        "name": "Fries",
+        "price": {
+          "$numberInt": "100"
+        },
+        "image": "fries.jpg",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652234"
+          }
+        }
+      }
+    ],
+    "employees": [
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad8"
+        },
+        "name": "Usman Tariq",
+        "email": "usman.isb@deliciousbites.com",
+        "phone": "03111110001",
+        "role": "Manager",
+        "salary": {
+          "$numberInt": "60000"
+        },
+        "shift": "Morning",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652208"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652208"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ad9"
+        },
+        "name": "Ayesha Noor",
+        "email": "ayesha.isb@deliciousbites.com",
+        "phone": "03111110002",
+        "role": "Chef",
+        "salary": {
+          "$numberInt": "45000"
+        },
+        "shift": "Evening",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652208"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652208"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ada"
+        },
+        "name": "Hamza Ali",
+        "email": "hamza.isb@deliciousbites.com",
+        "phone": "03111110003",
+        "role": "Waiter",
+        "salary": {
+          "$numberInt": "28000"
+        },
+        "shift": "Night",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652208"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652208"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8afd"
+        },
+        "name": "Bilal Ahmed",
+        "email": "bilal.lhr@deliciousbites.com",
+        "phone": "03211110001",
+        "role": "Manager",
+        "salary": {
+          "$numberInt": "58000"
+        },
+        "shift": "Morning",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652226"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652226"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8afe"
+        },
+        "name": "Fatima Zahra",
+        "email": "fatima.lhr@deliciousbites.com",
+        "phone": "03211110002",
+        "role": "Cashier",
+        "salary": {
+          "$numberInt": "32000"
+        },
+        "shift": "Evening",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652226"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652226"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8aff"
+        },
+        "name": "Hassan Raza",
+        "email": "hassan.lhr@deliciousbites.com",
+        "phone": "03211110003",
+        "role": "Delivery",
+        "salary": {
+          "$numberInt": "26000"
+        },
+        "shift": "Night",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652226"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652226"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b22"
+        },
+        "name": "Imran Shah",
+        "email": "imran.khi@deliciousbites.com",
+        "phone": "03311110001",
+        "role": "Manager",
+        "salary": {
+          "$numberInt": "58000"
+        },
+        "shift": "Morning",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652236"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652236"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b23"
+        },
+        "name": "Sana Khan",
+        "email": "sana.khi@deliciousbites.com",
+        "phone": "03311110002",
+        "role": "Chef",
+        "salary": {
+          "$numberInt": "44000"
+        },
+        "shift": "Evening",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652236"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652236"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b24"
+        },
+        "name": "Zainab Iqbal",
+        "email": "zainab.khi@deliciousbites.com",
+        "phone": "03311110003",
+        "role": "Waiter",
+        "salary": {
+          "$numberInt": "27000"
+        },
+        "shift": "Morning",
+        "status": "Active",
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652236"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652236"
+          }
+        }
+      }
+    ],
+    "inventories": [
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8add"
+        },
+        "item_name": "Rice",
+        "category": "Grains",
+        "quantity": {
+          "$numberInt": "6"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "10"
+        },
+        "cost_per_unit": {
+          "$numberInt": "320"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ade"
+        },
+        "item_name": "Cooking Oil",
+        "category": "Oil",
+        "quantity": {
+          "$numberInt": "40"
+        },
+        "unit": "litre",
+        "reorder_level": {
+          "$numberInt": "10"
+        },
+        "cost_per_unit": {
+          "$numberInt": "560"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8adf"
+        },
+        "item_name": "Chicken",
+        "category": "Meat",
+        "quantity": {
+          "$numberInt": "25"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "8"
+        },
+        "cost_per_unit": {
+          "$numberInt": "650"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ae0"
+        },
+        "item_name": "Tea Leaves",
+        "category": "Beverages",
+        "quantity": {
+          "$numberInt": "15"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "5"
+        },
+        "cost_per_unit": {
+          "$numberInt": "1400"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652211"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b02"
+        },
+        "item_name": "Flour",
+        "category": "Grains",
+        "quantity": {
+          "$numberInt": "4"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "10"
+        },
+        "cost_per_unit": {
+          "$numberInt": "160"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b03"
+        },
+        "item_name": "Cooking Oil",
+        "category": "Oil",
+        "quantity": {
+          "$numberInt": "35"
+        },
+        "unit": "litre",
+        "reorder_level": {
+          "$numberInt": "10"
+        },
+        "cost_per_unit": {
+          "$numberInt": "560"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b04"
+        },
+        "item_name": "Chicken",
+        "category": "Meat",
+        "quantity": {
+          "$numberInt": "20"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "8"
+        },
+        "cost_per_unit": {
+          "$numberInt": "650"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b05"
+        },
+        "item_name": "Soft Drinks",
+        "category": "Beverages",
+        "quantity": {
+          "$numberInt": "60"
+        },
+        "unit": "pcs",
+        "reorder_level": {
+          "$numberInt": "15"
+        },
+        "cost_per_unit": {
+          "$numberInt": "90"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652228"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b27"
+        },
+        "item_name": "Cheese",
+        "category": "Dairy",
+        "quantity": {
+          "$numberInt": "2"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "5"
+        },
+        "cost_per_unit": {
+          "$numberInt": "1800"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b28"
+        },
+        "item_name": "Rice",
+        "category": "Grains",
+        "quantity": {
+          "$numberInt": "30"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "10"
+        },
+        "cost_per_unit": {
+          "$numberInt": "320"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b29"
+        },
+        "item_name": "Beef",
+        "category": "Meat",
+        "quantity": {
+          "$numberInt": "18"
+        },
+        "unit": "kg",
+        "reorder_level": {
+          "$numberInt": "6"
+        },
+        "cost_per_unit": {
+          "$numberInt": "1100"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b2a"
+        },
+        "item_name": "Milk",
+        "category": "Dairy",
+        "quantity": {
+          "$numberInt": "22"
+        },
+        "unit": "litre",
+        "reorder_level": {
+          "$numberInt": "8"
+        },
+        "cost_per_unit": {
+          "$numberInt": "210"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652238"
+          }
+        }
+      }
+    ],
+    "orders": [
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ae5"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab8"
+        },
+        "student_id": "F23-101",
+        "student_name": "Ali Raza",
+        "items": [
+          {
+            "item_name": "Biryani",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "200"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8ae6"
+            }
+          },
+          {
+            "item_name": "Chai",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8ae7"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "500"
+        },
+        "status": "Completed",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8ae8"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab8"
+        },
+        "student_id": "F23-102",
+        "student_name": "Hira Malik",
+        "items": [
+          {
+            "item_name": "Sandwich",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "150"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8ae9"
+            }
+          },
+          {
+            "item_name": "Fries",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "100"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8aea"
+            }
+          },
+          {
+            "item_name": "Ice Cream",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8aeb"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "350"
+        },
+        "status": "Preparing",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8aec"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aa5"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab8"
+        },
+        "student_id": "F23-103",
+        "student_name": "Omar Farooq",
+        "items": [
+          {
+            "item_name": "Samosa",
+            "quantity": {
+              "$numberInt": "3"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8aed"
+            }
+          },
+          {
+            "item_name": "Vegetable Roll",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "40"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8aee"
+            }
+          },
+          {
+            "item_name": "Chai",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8aef"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "280"
+        },
+        "status": "Pending",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b0a"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abb"
+        },
+        "student_id": "LHR-201",
+        "student_name": "Ahmed Khan",
+        "items": [
+          {
+            "item_name": "Biryani",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "200"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b0b"
+            }
+          },
+          {
+            "item_name": "Chai",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b0c"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "500"
+        },
+        "status": "Completed",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b0d"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abb"
+        },
+        "student_id": "LHR-202",
+        "student_name": "Mahnoor Ali",
+        "items": [
+          {
+            "item_name": "Sandwich",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "150"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b0e"
+            }
+          },
+          {
+            "item_name": "Fries",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "100"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b0f"
+            }
+          },
+          {
+            "item_name": "Ice Cream",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b10"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "350"
+        },
+        "status": "Preparing",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b11"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8aad"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abb"
+        },
+        "student_id": "LHR-203",
+        "student_name": "Saad Butt",
+        "items": [
+          {
+            "item_name": "Samosa",
+            "quantity": {
+              "$numberInt": "3"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b12"
+            }
+          },
+          {
+            "item_name": "Vegetable Roll",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "40"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b13"
+            }
+          },
+          {
+            "item_name": "Chai",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b14"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "280"
+        },
+        "status": "Pending",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b2f"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abe"
+        },
+        "student_id": "KHI-301",
+        "student_name": "Zara Sheikh",
+        "items": [
+          {
+            "item_name": "Biryani",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "200"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b30"
+            }
+          },
+          {
+            "item_name": "Chai",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b31"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "500"
+        },
+        "status": "Completed",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797750900000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b32"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abe"
+        },
+        "student_id": "KHI-302",
+        "student_name": "Danish Memon",
+        "items": [
+          {
+            "item_name": "Sandwich",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "150"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b33"
+            }
+          },
+          {
+            "item_name": "Fries",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "100"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b34"
+            }
+          },
+          {
+            "item_name": "Ice Cream",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b35"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "350"
+        },
+        "status": "Preparing",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797671700000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b36"
+        },
+        "branch_id": {
+          "$oid": "6b27aa73d3c4a7c97fbe8ab2"
+        },
+        "placed_by": {
+          "$oid": "6b27aa73d3c4a7c97fbe8abe"
+        },
+        "student_id": "KHI-303",
+        "student_name": "Iqra Yousuf",
+        "items": [
+          {
+            "item_name": "Samosa",
+            "quantity": {
+              "$numberInt": "3"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b37"
+            }
+          },
+          {
+            "item_name": "Vegetable Roll",
+            "quantity": {
+              "$numberInt": "2"
+            },
+            "price": {
+              "$numberInt": "40"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b38"
+            }
+          },
+          {
+            "item_name": "Chai",
+            "quantity": {
+              "$numberInt": "1"
+            },
+            "price": {
+              "$numberInt": "50"
+            },
+            "_id": {
+              "$oid": "6b27aa74d3c4a7c97fbe8b39"
+            }
+          }
+        ],
+        "total_amount": {
+          "$numberInt": "280"
+        },
+        "status": "Pending",
+        "order_date": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797592500000"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ],
+    "auditlogs": [
+      {
+        "_id": {
+          "$oid": "6b27aa74d3c4a7c97fbe8b3c"
+        },
+        "user_email": "system",
+        "role": "system",
+        "action": "DEMO_DATA_SEED",
+        "details": "Demo data checked/created for Main Branch (Islamabad), Lahore Branch and Karachi Branch",
+        "ip": "localhost",
+        "status": "SUCCESS",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797761652245"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797761652245"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ]
+  },
+  "indexes": {
+    "branches": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      },
+      {
+        "name": "name_1",
+        "key": {
+          "name": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": true
+      },
+      {
+        "name": "code_1",
+        "key": {
+          "code": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": true
+      }
+    ],
+    "users": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      },
+      {
+        "name": "email_1",
+        "key": {
+          "email": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": true
+      }
+    ],
+    "menus": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      }
+    ],
+    "employees": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      },
+      {
+        "name": "branch_id_1_name_1",
+        "key": {
+          "branch_id": {
+            "$numberInt": "1"
+          },
+          "name": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      }
+    ],
+    "inventories": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      },
+      {
+        "name": "branch_id_1_item_name_1",
+        "key": {
+          "branch_id": {
+            "$numberInt": "1"
+          },
+          "item_name": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": true
+      }
+    ],
+    "orders": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      }
+    ],
+    "auditlogs": [
+      {
+        "name": "_id_",
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "unique": false
+      },
+      {
+        "name": "createdAt_-1",
+        "key": {
+          "createdAt": {
+            "$numberInt": "-1"
+          }
+        },
+        "unique": false
+      },
+      {
+        "name": "branch_id_1_createdAt_-1",
+        "key": {
+          "branch_id": {
+            "$numberInt": "1"
+          },
+          "createdAt": {
+            "$numberInt": "-1"
+          }
+        },
+        "unique": false
+      }
+    ]
+  }
+}
