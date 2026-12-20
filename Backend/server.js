@@ -15,6 +15,13 @@ const branchRoutes = require('./routes/branch');
 const userRoutes = require('./routes/user');
 const inventoryRoutes = require('./routes/inventory');
 const reportRoutes = require('./routes/report');
+const employeeRoutes = require('./routes/employee');
+const auditRoutes = require('./routes/audit');
+const backupRoutes = require('./routes/backup');
+const morgan = require('morgan');
+const logger = require('./config/logger');
+const { logAudit } = require('./middleware/auditLogger');
+const { scheduleDailyBackup } = require('./services/backupService');
 const { protect, checkRole } = require('./middleware/auth');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
 const { applySecurity, loginLimiter } = require('./middleware/security');
@@ -36,6 +43,7 @@ const LOCK_TIME = 15 * 60 * 1000; // 15 minutes
 //  MIDDLEWARES
 app.use(express.json({ limit: '10kb' }));
 applySecurity(app);
+app.use(morgan('combined', { stream: logger.stream }));   // HTTP request logging -> Winston
 
 //  SEED DATA (main branch, old records, super admin, menu)
 async function seedData() {
@@ -116,12 +124,14 @@ app.post('/api/auth/login', loginLimiter, loginRules, validate, async (req, res)
 
         const user = await User.findOne({ email });
         if (!user) {
+            await logAudit(req, { action: 'LOGIN_FAILED', details: 'Unknown email: ' + email, status: 'FAILED', user: { email } });
             return res.status(400).json({ message: "Invalid email or password" });
         }
 
         // Account locked?
         if (user.lockUntil && user.lockUntil > Date.now()) {
             const mins = Math.ceil((user.lockUntil - Date.now()) / 60000);
+            await logAudit(req, { action: 'LOGIN_BLOCKED', details: 'Login attempt while account is locked', status: 'BLOCKED', user });
             return res.status(423).json({ message: `Account locked. Try again in ${mins} minute(s)` });
         }
 
@@ -134,10 +144,12 @@ app.post('/api/auth/login', loginLimiter, loginRules, validate, async (req, res)
                     { _id: user._id },
                     { $set: { loginAttempts: 0, lockUntil: new Date(Date.now() + LOCK_TIME) } }
                 );
+                await logAudit(req, { action: 'ACCOUNT_LOCKED', details: 'Account locked for 15 minutes after ' + MAX_LOGIN_ATTEMPTS + ' failed attempts', status: 'BLOCKED', user });
                 return res.status(423).json({ message: "Too many failed attempts. Account locked for 15 minutes" });
             }
 
             await User.updateOne({ _id: user._id }, { $set: { loginAttempts: attempts } });
+            await logAudit(req, { action: 'LOGIN_FAILED', details: 'Wrong password (attempt ' + attempts + ' of ' + MAX_LOGIN_ATTEMPTS + ')', status: 'FAILED', user });
             return res.status(400).json({
                 message: `Invalid email or password (${MAX_LOGIN_ATTEMPTS - attempts} attempt(s) left)`
             });
@@ -153,6 +165,8 @@ app.post('/api/auth/login', loginLimiter, loginRules, validate, async (req, res)
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
+
+        await logAudit(req, { action: 'LOGIN_SUCCESS', details: 'User logged in', user });
 
         res.json({
             success: true,
@@ -178,6 +192,7 @@ app.post("/signup", signupRules, validate, async (req, res) => {
 
         const existingUser = await User.findOne({ email });
         if (existingUser) {
+            await logAudit(req, { action: 'REGISTER', details: 'Signup failed: email already exists (' + email + ')', status: 'FAILED', user: { email } });
             return res.send("User Already Exists");
         }
 
@@ -196,6 +211,7 @@ app.post("/signup", signupRules, validate, async (req, res) => {
         });
 
         await newUser.save();
+        await logAudit(req, { action: 'REGISTER', target: String(newUser._id), details: 'New customer registered', user: newUser });
         res.send("Signup Successful");
     } catch (error) {
         console.log(error);
@@ -251,6 +267,9 @@ app.use('/api/branches', branchRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/employees', employeeRoutes);
+app.use('/api/audit-logs', auditRoutes);
+app.use('/api/backup', backupRoutes);
 
 //  FRONTEND ROUTES
 app.get('/dashboard', (req, res) => {
@@ -263,7 +282,9 @@ app.use(errorHandler);
 //  SERVER START (after DB connects)
 connectDB().then(async () => {
     await seedData();
+    scheduleDailyBackup();
     app.listen(PORT, () => {
         console.log(` Server is live on port ${PORT}`);
+        logger.info('Server started on port ' + PORT);
     });
 });

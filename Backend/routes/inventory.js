@@ -4,6 +4,7 @@ const router = express.Router();
 const Inventory = require('../models/Inventory');
 const Branch = require('../models/Branch');
 const { protect, checkRole, branchScope } = require('../middleware/auth');
+const { logAudit } = require('../middleware/auditLogger');
 
 // Only logged-in super admin, branch managers and staff (customers have no inventory access)
 router.use(protect, checkRole('super_admin', 'branch_manager', 'staff'));
@@ -33,6 +34,8 @@ router.post('/', checkRole('super_admin', 'branch_manager'), async (req, res) =>
         const item = await Inventory.create({
             item_name, category, quantity, unit, reorder_level, cost_per_unit, branch_id
         });
+
+        await logAudit(req, { action: 'INVENTORY_CREATE', target: String(item._id), details: 'Added stock item ' + item.item_name, branch_id: item.branch_id });
 
         res.status(201).json({
             success: true,
@@ -112,6 +115,7 @@ router.put('/:id', checkRole('super_admin', 'branch_manager'), async (req, res) 
             { new: true, runValidators: true }
         );
         if (!item) return res.status(404).json({ success: false, message: 'Stock item not found' });
+        await logAudit(req, { action: 'INVENTORY_UPDATE', target: String(item._id), details: 'Updated stock item ' + item.item_name, branch_id: item.branch_id });
         res.json({
             success: true,
             message: 'Stock item updated',
@@ -147,6 +151,7 @@ router.patch('/:id/quantity', async (req, res) => {
 
         await item.save();
         const low = item.quantity <= item.reorder_level;
+        await logAudit(req, { action: 'INVENTORY_QUANTITY', target: String(item._id), details: item.item_name + ' quantity is now ' + item.quantity + (low ? ' (low stock)' : ''), branch_id: item.branch_id });
         res.json({
             success: true,
             message: low ? 'Quantity updated. Low stock alert!' : 'Quantity updated',
@@ -163,6 +168,7 @@ router.delete('/:id', checkRole('super_admin', 'branch_manager'), async (req, re
     try {
         const item = await Inventory.findOneAndDelete({ _id: req.params.id, ...branchScope(req) });
         if (!item) return res.status(404).json({ success: false, message: 'Stock item not found' });
+        await logAudit(req, { action: 'INVENTORY_DELETE', target: String(item._id), details: 'Deleted stock item ' + item.item_name, branch_id: item.branch_id });
         res.json({ success: true, message: 'Stock item deleted' });
     } catch (err) {
         res.status(500).json({ success: false, message: err.message });

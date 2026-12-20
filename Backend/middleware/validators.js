@@ -1,4 +1,4 @@
-const { body, validationResult } = require('express-validator');
+const { body, query, validationResult } = require('express-validator');
 
 // Sends the first error back with 400
 const validate = (req, res, next) => {
@@ -75,4 +75,35 @@ const inventoryRules = [
     body('branch_id').optional().isMongoId().withMessage('Invalid branch_id')
 ];
 
-module.exports = { validate, loginRules, signupRules, userRules, branchRules, orderRules, inventoryRules };
+const EMPLOYEE_ROLES = ['Manager', 'Chef', 'Cashier', 'Waiter', 'Delivery', 'Staff'];
+const EMPLOYEE_SHIFTS = ['Morning', 'Evening', 'Night'];
+
+const employeeRules = [
+    body('name').isString().withMessage('Employee name must be text')
+        .trim().notEmpty().withMessage('Employee name is required')
+        .isLength({ max: 50 }).withMessage('Employee name is too long').escape(),
+    body('email').optional({ values: 'falsy' }).isString().trim().isEmail().withMessage('Valid email is required'),
+    body('phone').optional({ values: 'falsy' }).isString().trim().matches(/^[0-9+\-\s]{4,15}$/).withMessage('Valid phone is required'),
+    body('role').optional().isIn(EMPLOYEE_ROLES).withMessage('Role must be one of: ' + EMPLOYEE_ROLES.join(', ')),
+    body('salary').optional().isFloat({ min: 0 }).withMessage('Salary must be 0 or more'),
+    body('shift').optional().isIn(EMPLOYEE_SHIFTS).withMessage('Shift must be Morning, Evening or Night'),
+    body('status').optional().isIn(['Active', 'Inactive']).withMessage('Status must be Active or Inactive'),
+    body('branch_id').optional().isMongoId().withMessage('Invalid branch_id')
+];
+
+// Update: every field optional, but name can not be empty if sent
+const employeeUpdateRules = [
+    body('name').optional().isString().withMessage('Employee name must be text')
+        .trim().notEmpty().withMessage('Employee name can not be empty')
+        .isLength({ max: 50 }).withMessage('Employee name is too long').escape(),
+    ...employeeRules.slice(1)
+];
+
+const employeeQueryRules = [
+    query('branch_id').optional().isMongoId().withMessage('Invalid branch_id'),
+    query('shift').optional().isIn(EMPLOYEE_SHIFTS).withMessage('Shift must be Morning, Evening or Night'),
+    query('role').optional().isIn(EMPLOYEE_ROLES).withMessage('Invalid employee role'),
+    query('status').optional().isIn(['Active', 'Inactive']).withMessage('Status must be Active or Inactive')
+];
+
+module.exports = { validate, loginRules, signupRules, userRules, branchRules, orderRules, inventoryRules, employeeRules, employeeUpdateRules, employeeQueryRules };

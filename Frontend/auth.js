@@ -23,7 +23,7 @@
     // 1. Page guard: <script src="auth.js" data-guard="staff|admin"></script>
     const guard = document.currentScript && document.currentScript.dataset.guard;
     if (guard) {
-        const allowed = guard === 'admin' ? ADMIN : STAFF;
+        const allowed = guard === 'super' ? ['super_admin'] : (guard === 'admin' ? ADMIN : STAFF);
         if (!allowed.includes(role)) {
             alert(payload ? 'Access denied: you are not allowed to open this page.' : 'Please login first.');
             location.replace('home.html');
@@ -47,6 +47,8 @@
         if (!ADMIN.includes(role)) hide('a[href*="admin.html"]');
         if (!STAFF.includes(role)) hide('a[href*="inventory.html"]');
         if (!ADMIN.includes(role)) hide('a[href*="reports.html"]');
+        if (!ADMIN.includes(role)) hide('a[href*="employees.html"], a[href*="logs.html"]');
+        if (role !== 'super_admin') hide('a[href*="backup.html"]');
 
         const nav = document.querySelector('.nav-links');
         if (payload) {

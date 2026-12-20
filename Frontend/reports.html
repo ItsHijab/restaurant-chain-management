@@ -351,6 +351,9 @@ tr:hover {
 .table-scroll { overflow-x: auto; }
 .msg.error { color: #b84a4a; font-size: 13px; }
 .charts-container .chart-box.full { flex-basis: 100%; }
+.stock-badge { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 8px; border-radius: 4px; }
+.stock-low { color: #b84a4a; background: #fdf0ee; }
+.report-head .btn-secondary + .btn-secondary { margin-left: 6px; }
   </style>
 </head>
 <body>
@@ -368,6 +371,9 @@ tr:hover {
       <a href="dashboard.html" class="nav-link-item">Dashboard</a>
       <a href="inventory.html" class="nav-link-item">Inventory</a>
       <a href="reports.html" class="nav-link-item active">Reports</a>
+      <a href="employees.html" class="nav-link-item">Employees</a>
+      <a href="logs.html" class="nav-link-item">Logs</a>
+      <a href="backup.html" class="nav-link-item">Backup</a>
     </div>
   </nav>
 
@@ -423,6 +429,7 @@ tr:hover {
             <div class="report-head">
                 <h4 style="border:none;margin:0;padding:0">Sales per Branch</h4>
                 <button class="btn-secondary" onclick="exportCsv('branch')"><i class="fas fa-file-csv"></i> Export CSV</button>
+                <button class="btn-secondary" onclick="exportPdf()"><i class="fas fa-file-pdf"></i> Export PDF Report</button>
             </div>
             <div class="chart-wrapper tall" style="margin-top:15px">
                 <canvas id="branchChart"></canvas>
@@ -465,6 +472,38 @@ tr:hover {
                 <table>
                     <thead><tr><th>Date</th><th>Orders</th><th>Revenue</th></tr></thead>
                     <tbody id="daily-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="charts-container">
+        <div class="chart-box full">
+            <div class="report-head">
+                <h4 style="border:none;margin:0;padding:0">Top-Selling Items</h4>
+            </div>
+            <div class="chart-wrapper tall" style="margin-top:15px">
+                <canvas id="topChart"></canvas>
+            </div>
+            <div class="table-scroll report-table">
+                <table>
+                    <thead><tr><th>#</th><th>Item</th><th>Quantity Sold</th><th>Times Ordered</th><th>Revenue</th></tr></thead>
+                    <tbody id="top-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="charts-container">
+        <div class="chart-box full">
+            <div class="report-head">
+                <h4 style="border:none;margin:0;padding:0">Low-Stock Items</h4>
+                <span class="stock-badge stock-low" id="low-count">0 items</span>
+            </div>
+            <div class="table-scroll report-table">
+                <table>
+                    <thead><tr><th>Item</th><th>Category</th><th>Branch</th><th>Quantity</th><th>Reorder Level</th></tr></thead>
+                    <tbody id="low-table"></tbody>
                 </table>
             </div>
         </div>
@@ -558,6 +597,83 @@ function fillTable(id, rows, cols, emptyCols) {
 
 const rs = (n) => 'Rs. ' + Number(n).toLocaleString();
 
+// ---- Additional reports: Top-Selling Items + Low-Stock + PDF export ----
+async function loadExtraReports() {
+    const msg = document.getElementById('report-msg');
+    try {
+        const [top, low] = await Promise.all([
+            api('/reports/top-selling' + filterQuery({ limit: 10 })),
+            api('/reports/low-stock' + filterQuery())
+        ]);
+
+        const t = top.data;
+        if (charts.topChart) charts.topChart.destroy();
+        charts.topChart = new Chart(document.getElementById('topChart'), {
+            type: 'bar',
+            data: {
+                labels: t.map(x => x.item_name),
+                datasets: [{ label: 'Quantity Sold', data: t.map(x => x.total_quantity), backgroundColor: '#608066', borderRadius: 4 }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: (c) => ' ' + c.parsed.y + ' sold · Rs. ' + Number(t[c.dataIndex].total_revenue).toLocaleString() } }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f2ece8' }, ticks: { precision: 0 } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+        fillTable('top-table', t, [
+            x => t.indexOf(x) + 1,
+            x => '<strong>' + esc(x.item_name) + '</strong>',
+            x => x.total_quantity,
+            x => x.times_ordered,
+            x => rs(x.total_revenue)
+        ], 5);
+
+        const l = low.data;
+        document.getElementById('low-count').textContent = l.length + (l.length === 1 ? ' item' : ' items');
+        const tb = document.getElementById('low-table');
+        tb.innerHTML = l.length ? l.map(x =>
+            '<tr>' +
+                '<td><strong>' + esc(x.item_name) + '</strong></td>' +
+                '<td>' + esc(x.category) + '</td>' +
+                '<td>' + esc(x.branch_name) + '</td>' +
+                '<td><span class="stock-badge stock-low">' + esc(x.quantity) + ' ' + esc(x.unit) + '</span></td>' +
+                '<td>' + esc(x.reorder_level) + '</td>' +
+            '</tr>').join('')
+            : '<tr><td colspan="5" style="text-align:center;color:#8c827e">All items have enough stock</td></tr>';
+    } catch (err) {
+        if (!msg.textContent) msg.textContent = err.message === 'Failed to fetch' ? 'Cannot connect to backend server' : err.message;
+    }
+}
+
+// PDF download: fetch with token, then save restaurant-report.pdf
+async function exportPdf() {
+    try {
+        const res = await fetch(API + '/reports/export/pdf' + filterQuery(), { headers: authHeader });
+        if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.message || 'PDF export failed');
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'restaurant-report.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
 async function loadReports() {
     const msg = document.getElementById('report-msg');
     msg.textContent = '';
@@ -582,6 +698,7 @@ async function loadReports() {
     } catch (err) {
         msg.textContent = err.message === 'Failed to fetch' ? 'Cannot connect to backend server' : err.message;
     }
+    loadExtraReports();
 }
 
 function clearFilters() {
@@ -618,6 +735,7 @@ window.onload = async () => {
     if (roleName) document.getElementById('page-subtitle').textContent += ' · ' + roleName;
     try { await loadBranches(); } catch (err) { console.error(err); }
     loadReports();
+    loadExtraReports();
 };
     </script>
 </body>

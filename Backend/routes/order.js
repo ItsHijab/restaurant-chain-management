@@ -3,6 +3,7 @@ const router = express.Router();
 const Order = require('../models/order');
 const Branch = require('../models/Branch');
 const { protect, checkRole, branchScope } = require('../middleware/auth');
+const { logAudit } = require('../middleware/auditLogger');
 
 router.use(protect);
 
@@ -38,6 +39,7 @@ router.post('/', async (req, res) => {
             total_amount
         });
         const saved = await order.save();
+        await logAudit(req, { action: 'ORDER_CREATE', target: String(saved._id), details: 'Order placed by ' + saved.student_name + ' (' + saved.items.length + ' item(s), Rs. ' + saved.total_amount + ')', branch_id: saved.branch_id });
         res.status(201).json({ success: true, data: saved });
     } catch (err) {
         res.status(400).json({ success: false, message: err.message });
@@ -106,6 +108,7 @@ router.patch('/:id/status', checkRole('super_admin', 'branch_manager', 'staff'),
         );
 
         if (!order) return res.status(404).json({ success: false, message: 'No Order Found' });
+        await logAudit(req, { action: 'ORDER_STATUS', target: String(order._id), details: 'Order status changed to ' + status, branch_id: order.branch_id });
         res.json({ success: true, message: `Status "${status}" Done`, data: order });
     } catch (err) {
         res.status(500).json({ success: false, message: err.message });

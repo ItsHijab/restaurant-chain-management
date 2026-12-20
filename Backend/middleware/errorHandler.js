@@ -1,5 +1,6 @@
 const errorHandler = (err, req, res, next) => {
-    const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+    // Use the error's own status (e.g. 400 for malformed JSON) when it has one
+    const statusCode = err.status || err.statusCode || (res.statusCode === 200 ? 500 : res.statusCode);
     
     res.status(statusCode).json({
         success: false,
