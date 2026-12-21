@@ -402,6 +402,50 @@ tr.row-low { background-color: #fdf8f7; }
 .shift-morning { color: var(--warning); background: #fef8f0; }
 .shift-evening { color: var(--primary-color); background: #fdf5f2; }
 .shift-night { color: #4a5a8a; background: #f0f2fa; }
+
+/* --- Add Branch Manager (Super Admin only) --- */
+.header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.bm-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44, 37, 35, 0.45);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.bm-modal-overlay.open { display: flex; }
+.bm-modal {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    border-radius: 6px;
+    border: 1px solid #f2ece8;
+    box-shadow: 0 10px 40px rgba(44, 37, 35, 0.18);
+    position: relative;
+}
+.bm-modal h3 { margin: 0 0 6px 0; font-size: 22px; }
+.bm-modal .bm-note { margin: 0 0 14px 0; font-size: 12px; color: var(--text-muted); font-weight: 300; }
+.bm-modal .form-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.bm-modal input[readonly] { background: #fbf9f6; color: var(--text-muted); }
+.bm-hint { display: block; margin-top: 4px; font-size: 11px; color: var(--text-muted); font-weight: 300; }
+.bm-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.bm-close:hover { color: var(--primary-color); }
+.bm-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -433,10 +477,17 @@ tr.row-low { background-color: #fdf8f7; }
             <p id="page-subtitle">Branch-wise employees, salaries and shifts</p>
         </div>
 
-        <button onclick="loadAll()" class="btn-refresh">
-            <i class="fas fa-sync-alt"></i> Refresh Data
-        </button>
+        <div class="header-actions">
+            <button type="button" id="add-manager-btn" class="btn-secondary" style="display:none" onclick="openManagerModal()">
+                <i class="fas fa-user-tie"></i> Add Branch Manager
+            </button>
+            <button onclick="loadAll()" class="btn-refresh">
+                <i class="fas fa-sync-alt"></i> Refresh Data
+            </button>
+        </div>
     </header>
+
+    <p class="msg" id="manager-success-msg"></p>
 
     <div id="readonly-note" class="low-stock-alert" style="display:none;background:#fef8f0;border-color:#eedcd3;border-left-color:var(--warning);color:#8a6530">
         <strong><i class="fas fa-eye"></i> View only</strong>
@@ -559,6 +610,49 @@ tr.row-low { background-color: #fdf8f7; }
 
   </div>
 
+  <!-- Add Branch Manager modal (Super Admin only) -->
+  <div class="bm-modal-overlay" id="manager-modal" onclick="if (event.target === this) closeManagerModal()">
+    <div class="bm-modal" role="dialog" aria-modal="true" aria-labelledby="manager-modal-title">
+        <button type="button" class="bm-close" onclick="closeManagerModal()" aria-label="Close">&times;</button>
+        <h3 id="manager-modal-title">👔 Add Branch Manager</h3>
+        <p class="bm-note">Creates a login account. The new Branch Manager can sign in with this email and password.</p>
+        <p class="msg" id="manager-msg"></p>
+        <form id="manager-form" novalidate>
+            <div class="form-grid">
+                <div>
+                    <label>FULL NAME</label>
+                    <input type="text" id="bm-fullname" maxlength="50" placeholder="e.g. New Manager" required>
+                </div>
+                <div>
+                    <label>EMAIL</label>
+                    <input type="email" id="bm-email" maxlength="80" placeholder="e.g. manager.new@deliciousbites.com" required>
+                </div>
+                <div>
+                    <label>PHONE</label>
+                    <input type="text" id="bm-phone" maxlength="15" placeholder="03xx-xxxxxxx" required>
+                </div>
+                <div>
+                    <label>PASSWORD</label>
+                    <input type="password" id="bm-password" placeholder="e.g. Manager@123" required>
+                    <span class="bm-hint">At least 8 characters, with a letter and a number</span>
+                </div>
+                <div>
+                    <label>ROLE</label>
+                    <input type="text" id="bm-role" value="Branch Manager" readonly>
+                </div>
+                <div>
+                    <label>BRANCH</label>
+                    <select id="bm-branch" required></select>
+                </div>
+            </div>
+            <div class="bm-actions">
+                <button type="submit" class="btn-refresh" id="bm-save-btn">Create Branch Manager</button>
+                <button type="button" class="btn-secondary" onclick="closeManagerModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+  </div>
+
     <script>
 const API = 'http://localhost:5000/api';
 const token = localStorage.getItem('authToken');
@@ -599,6 +693,9 @@ function setupPage() {
     if (role !== 'super_admin') {
         document.querySelectorAll('.branch-col').forEach(e => e.style.display = 'none');
     }
+    if (role === 'super_admin') {
+        document.getElementById('add-manager-btn').style.display = '';
+    }
 }
 
 async function loadBranches() {
@@ -610,6 +707,7 @@ async function loadBranches() {
     filter.style.display = '';
     document.getElementById('f-branch').innerHTML = options;
     document.getElementById('branch-field').style.display = '';
+    document.getElementById('bm-branch').innerHTML = options;
 }
 
 async function loadEmployees() {
@@ -730,6 +828,71 @@ async function deleteEmployee(id) {
         alert(err.message);
     }
 }
+
+// ---- Add Branch Manager (Super Admin only, POST /api/users) ----
+function showManagerMsg(text, ok) {
+    const m = document.getElementById('manager-msg');
+    m.textContent = text;
+    m.className = 'msg ' + (ok ? 'ok' : 'error');
+}
+
+function openManagerModal() {
+    if (role !== 'super_admin') return;
+    document.getElementById('manager-form').reset();
+    showManagerMsg('', true);
+    document.getElementById('manager-success-msg').textContent = '';
+    document.getElementById('manager-modal').classList.add('open');
+    document.getElementById('bm-fullname').focus();
+}
+
+function closeManagerModal() {
+    document.getElementById('manager-modal').classList.remove('open');
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeManagerModal();
+});
+
+document.getElementById('manager-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (role !== 'super_admin') return;
+
+    const fullname = document.getElementById('bm-fullname').value.trim();
+    const email = document.getElementById('bm-email').value.trim();
+    const phone = document.getElementById('bm-phone').value.trim();
+    const password = document.getElementById('bm-password').value;
+    const branch_id = document.getElementById('bm-branch').value;
+
+    if (!fullname) return showManagerMsg('Full name is required', false);
+    if (fullname.length > 50) return showManagerMsg('Name is too long (max 50 characters)', false);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showManagerMsg('Valid email is required', false);
+    if (!/^[0-9+\-\s]{4,15}$/.test(phone)) return showManagerMsg('Valid phone is required (4-15 digits, + - or spaces allowed)', false);
+    if (password.length < 8) return showManagerMsg('Password must be at least 8 characters', false);
+    if (!/[A-Za-z]/.test(password)) return showManagerMsg('Password must contain a letter', false);
+    if (!/[0-9]/.test(password)) return showManagerMsg('Password must contain a number', false);
+    if (!branch_id) return showManagerMsg('Please select a branch', false);
+
+    const btn = document.getElementById('bm-save-btn');
+    btn.disabled = true;
+    try {
+        const res = await api('/users', {
+            method: 'POST',
+            body: JSON.stringify({ fullname, email, phone, password, role: 'branch_manager', branch_id })
+        });
+        if (res.success === false) throw new Error(res.message || 'Could not create Branch Manager');
+        const createdEmail = (res.data && res.data.email) || email;
+        document.getElementById('manager-form').reset();
+        closeManagerModal();
+        const ok = document.getElementById('manager-success-msg');
+        ok.textContent = 'Branch Manager account created for ' + createdEmail + '. They can now log in!';
+        ok.className = 'msg ok';
+    } catch (err) {
+        // keep the entered values so the Super Admin can fix and retry
+        showManagerMsg(err.message === 'Failed to fetch' ? 'Cannot connect to backend server' : err.message, false);
+    } finally {
+        btn.disabled = false;
+    }
+});
 
 window.onload = async () => {
     setupPage();
